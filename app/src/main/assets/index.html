@@ -1,0 +1,1547 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>تخته نرد اصیل ایرانی</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: Tahoma, 'Vazirmatn', system-ui, -apple-system, sans-serif;
+    background: radial-gradient(circle at center, #2d1b12 0%, #140b07 100%);
+    color: #f8ebd2;
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 10px;
+  }
+
+  /* نوار ابزار بالای صفحه */
+  .top-bar {
+    width: 96vw;
+    max-width: 1420px;
+    height: 50px;
+    background: linear-gradient(180deg, rgba(48, 28, 17, 0.96), rgba(28, 16, 9, 0.98));
+    border: 1px solid #9c7432;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 14px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.65);
+    z-index: 20;
+    flex-shrink: 0;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: bold;
+    font-size: 16px;
+    color: #f4d088;
+  }
+
+  .controls-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  select, .btn {
+    background: linear-gradient(180deg, #4b2d1b, #2f1b0f);
+    color: #fbe6be;
+    border: 1px solid #b5893e;
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.4);
+  }
+
+  select:hover, .btn:hover:not(:disabled) {
+    background: linear-gradient(180deg, #633c24, #3d2414);
+    border-color: #f4d088;
+  }
+
+  .btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .btn-gold {
+    background: linear-gradient(180deg, #e5b85c, #b58128);
+    color: #1c0f06;
+    border-color: #ffe29e;
+  }
+
+  .btn-gold:hover:not(:disabled) {
+    background: linear-gradient(180deg, #f5cb73, #c99232);
+  }
+
+  .score-pills {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+  }
+
+  .pill {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(0,0,0,0.4);
+    padding: 4px 10px;
+    border-radius: 20px;
+    border: 1px solid rgba(181, 137, 62, 0.35);
+  }
+
+  .dot-white {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #ffffff, #d9c5a0);
+    border: 1px solid #8a7350;
+  }
+
+  .dot-black {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #555, #111);
+    border: 1px solid #888;
+  }
+
+  /* قاب اصلی تخته نرد - چپ به راست دقیق */
+  .board-shell {
+    width: 96vw;
+    max-width: 1420px;
+    height: calc(100vh - 104px);
+    min-height: 440px;
+    background: linear-gradient(135deg, #5c3318 0%, #3a1e0d 50%, #4d2912 100%);
+    border: 4px solid #b88a3e;
+    border-radius: 16px;
+    padding: 12px;
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.85), inset 0 0 25px rgba(0, 0, 0, 0.8);
+    position: relative;
+    direction: ltr;
+    display: flex;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .board-shell::before {
+    content: "";
+    position: absolute;
+    inset: 4px;
+    border: 1px dashed rgba(244, 208, 136, 0.35);
+    border-radius: 11px;
+    pointer-events: none;
+  }
+
+  .play-area {
+    flex: 1;
+    display: flex;
+    align-items: stretch;
+    background: #e6d2b5;
+    border: 3px solid #2b1508;
+    border-radius: 8px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: inset 0 0 30px rgba(45, 22, 8, 0.45);
+  }
+
+  .half-board {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    background: radial-gradient(circle at center, #efe0c8 0%, #d8be98 100%);
+  }
+
+  .row-half {
+    height: 48%;
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+  }
+
+  .point {
+    flex: 1;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    transition: background-color 0.15s;
+  }
+
+  .row-top .point {
+    justify-content: flex-start;
+    padding-top: 2px;
+  }
+
+  .row-bottom .point {
+    justify-content: flex-end;
+    padding-bottom: 2px;
+  }
+
+  .point-triangle {
+    position: absolute;
+    left: 4%;
+    width: 92%;
+    height: 86%;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .row-top .point-triangle {
+    top: 0;
+  }
+
+  .row-bottom .point-triangle {
+    bottom: 0;
+  }
+
+  .point-num {
+    position: absolute;
+    font-size: 10px;
+    font-weight: bold;
+    color: rgba(65, 35, 15, 0.65);
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  .row-top .point-num {
+    top: -1px;
+  }
+
+  .row-bottom .point-num {
+    bottom: -1px;
+  }
+
+  .point.selected {
+    background: rgba(245, 196, 66, 0.35);
+    box-shadow: inset 0 0 14px rgba(245, 180, 20, 0.7);
+  }
+
+  .point.valid-target::after {
+    content: "";
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: rgba(34, 197, 94, 0.85);
+    border: 3px solid #ffffff;
+    box-shadow: 0 0 14px #22c55e;
+    z-index: 15;
+    animation: pulseTarget 1s infinite alternate;
+    pointer-events: none;
+  }
+
+  .row-top .point.valid-target::after {
+    bottom: 18%;
+  }
+
+  .row-bottom .point.valid-target::after {
+    top: 18%;
+  }
+
+  @keyframes pulseTarget {
+    from { transform: scale(0.88); opacity: 0.8; }
+    to { transform: scale(1.12); opacity: 1; }
+  }
+
+  .checkers-stack {
+    position: relative;
+    z-index: 5;
+    width: 100%;
+    height: 84%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    pointer-events: none;
+  }
+
+  .row-top .checkers-stack {
+    justify-content: flex-start;
+    margin-top: 12px;
+  }
+
+  .row-bottom .checkers-stack {
+    justify-content: flex-end;
+    margin-bottom: 12px;
+  }
+
+  .checker {
+    width: 78%;
+    max-width: 54px;
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 14px;
+    flex-shrink: 0;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .checker.white {
+    background: radial-gradient(circle at 32% 30%, #ffffff 0%, #f5ebd6 55%, #cbb389 100%);
+    border: 2px solid #8c7047;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.45), inset 0 2px 4px rgba(255, 255, 255, 0.9);
+    color: #3d2511;
+  }
+
+  .checker.white::before {
+    content: "";
+    position: absolute;
+    inset: 16%;
+    border-radius: 50%;
+    border: 1px solid rgba(168, 134, 84, 0.45);
+  }
+
+  .checker.black {
+    background: radial-gradient(circle at 32% 30%, #5c5652 0%, #24201e 60%, #0d0b0a 100%);
+    border: 2px solid #6e655f;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.65), inset 0 2px 3px rgba(255, 255, 255, 0.25);
+    color: #f7e4bc;
+  }
+
+  .checker.black::before {
+    content: "";
+    position: absolute;
+    inset: 16%;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+  }
+
+  .point.movable .checker:last-child {
+    box-shadow: 0 0 12px 3px rgba(250, 204, 21, 0.9);
+    border-color: #facc15;
+  }
+
+  .point.selected .checker:last-child {
+    transform: scale(1.08);
+    box-shadow: 0 0 16px 4px #38bdf8;
+    border-color: #38bdf8;
+  }
+
+  .center-bar {
+    width: 48px;
+    background: linear-gradient(90deg, #2b1508 0%, #4e2912 30%, #3a1d0c 50%, #4e2912 70%, #2b1508 100%);
+    border-left: 2px solid #1f0e05;
+    border-right: 2px solid #1f0e05;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 4px;
+    position: relative;
+    z-index: 10;
+  }
+
+  .hinge {
+    width: 14px;
+    height: 36px;
+    background: linear-gradient(90deg, #8c6626, #f2d080, #8c6626);
+    border-radius: 3px;
+    border: 1px solid #4a330d;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.6);
+  }
+
+  .bar-slot {
+    width: 100%;
+    min-height: 90px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    border-radius: 6px;
+    cursor: pointer;
+    padding: 4px 0;
+  }
+
+  .bar-slot.selected {
+    background: rgba(56, 189, 248, 0.35);
+    box-shadow: 0 0 12px #38bdf8;
+  }
+
+  .bear-off-column {
+    width: 72px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  .bear-tray {
+    flex: 1;
+    background: linear-gradient(180deg, #241207, #170b04);
+    border: 2px solid #8a6428;
+    border-radius: 8px;
+    padding: 6px 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    position: relative;
+    cursor: pointer;
+    box-shadow: inset 0 0 15px rgba(0,0,0,0.85);
+    transition: all 0.2s;
+  }
+
+  .bear-tray.top-tray {
+    justify-content: flex-start;
+  }
+
+  .bear-tray.valid-target {
+    border-color: #22c55e;
+    box-shadow: inset 0 0 20px rgba(34, 197, 94, 0.55), 0 0 15px rgba(34, 197, 94, 0.7);
+    background: linear-gradient(180deg, #163822, #0d2415);
+  }
+
+  .tray-label {
+    font-size: 10px;
+    color: #d4b475;
+    text-align: center;
+    margin: 2px 0;
+    direction: rtl;
+  }
+
+  .off-pieces-list {
+    width: 86%;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    align-items: center;
+  }
+
+  .off-chip {
+    width: 100%;
+    height: 11px;
+    border-radius: 3px;
+  }
+
+  .off-chip.white {
+    background: linear-gradient(90deg, #cbb389, #fff7e6, #cbb389);
+    border: 1px solid #7d623b;
+  }
+
+  .off-chip.black {
+    background: linear-gradient(90deg, #1a1715, #57504c, #1a1715);
+    border: 1px solid #786f6a;
+  }
+
+  .dice-overlay-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 30;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    pointer-events: none;
+  }
+
+  .dice-row {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    pointer-events: auto;
+  }
+
+  .die-box {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(145deg, #ffffff 0%, #f2e6cf 75%, #d6c19c 100%);
+    border-radius: 12px;
+    border: 2px solid #a68956;
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.65), inset 0 2px 5px #ffffff;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    padding: 8px;
+    gap: 2px;
+    transition: transform 0.25s cubic-bezier(0.2, 0.9, 0.3, 1.2), opacity 0.2s;
+  }
+
+  .die-box.used {
+    opacity: 0.38;
+    transform: scale(0.86);
+  }
+
+  .die-box.rolling {
+    animation: rollDieAnim 0.55s ease-out;
+  }
+
+  @keyframes rollDieAnim {
+    0% { transform: translateY(-45px) rotate(0deg) scale(0.7); }
+    40% { transform: translateY(8px) rotate(200deg) scale(1.12); }
+    70% { transform: translateY(-10px) rotate(310deg) scale(0.96); }
+    100% { transform: translateY(0) rotate(360deg) scale(1); }
+  }
+
+  .pip {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #3b1d0e, #120803);
+    box-shadow: inset 0 1px 2px rgba(0,0,0,0.8);
+    align-self: center;
+    justify-self: center;
+    visibility: hidden;
+  }
+
+  .pip.red {
+    background: radial-gradient(circle at 35% 35%, #dc2626, #7f1d1d);
+    width: 13px;
+    height: 13px;
+  }
+
+  .pip.show {
+    visibility: visible;
+  }
+
+  .roll-action-btn {
+    pointer-events: auto;
+    background: linear-gradient(180deg, #facc15 0%, #ca8a04 100%);
+    color: #1c1004;
+    border: 2px solid #fef08a;
+    border-radius: 30px;
+    padding: 10px 26px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.75), 0 0 15px rgba(250, 204, 21, 0.5);
+    transition: transform 0.15s, box-shadow 0.15s;
+    direction: rtl;
+  }
+
+  .roll-action-btn:hover {
+    transform: scale(1.06);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.85), 0 0 22px rgba(250, 204, 21, 0.8);
+  }
+
+  .roll-action-btn:active {
+    transform: scale(0.97);
+  }
+
+  .bottom-status {
+    width: 96vw;
+    max-width: 1420px;
+    height: 36px;
+    background: rgba(26, 15, 9, 0.92);
+    border: 1px solid rgba(181, 137, 62, 0.45);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    font-size: 13px;
+    flex-shrink: 0;
+  }
+
+  .status-msg {
+    color: #fde08d;
+    font-weight: bold;
+  }
+
+  .direction-hint {
+    color: #cbb082;
+    font-size: 12px;
+  }
+
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.78);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 16px;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  .modal-card {
+    background: linear-gradient(180deg, #3b2213, #211209);
+    border: 2px solid #d4a64a;
+    border-radius: 16px;
+    padding: 24px 28px;
+    max-width: 440px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.9);
+  }
+
+  .modal-card h2 {
+    color: #facc15;
+    margin-bottom: 12px;
+    font-size: 22px;
+  }
+
+  .modal-card p {
+    color: #f2dec0;
+    line-height: 1.7;
+    margin-bottom: 20px;
+    font-size: 14px;
+  }
+
+  /* Full-screen mobile layout: use the actual visible viewport and fit the board. */
+  html, body { width: 100%; height: 100%; height: 100dvh; }
+  body { min-height: 0; padding: 4px 6px; justify-content: flex-start; gap: 6px; }
+  .top-bar { width: 100%; flex: 0 0 46px; height: 46px; padding: 0 8px; }
+  .board-shell { width: 100%; height: auto; min-height: 0; flex: 1 1 auto; }
+  .bottom-status { width: 100%; flex: 0 0 auto; }
+  @media (max-height: 420px) {
+    body { padding: 2px 4px; gap: 3px; }
+    .top-bar { height: 38px; flex-basis: 38px; }
+    .board-shell { padding: 6px; gap: 5px; }
+    .bottom-status { font-size: 11px; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <div class="brand">
+      <span>🎲 تخته نرد اصیل ایرانی</span>
+    </div>
+
+    <div class="score-pills">
+      <div class="pill" title="شمارش پیپ (مجموع خانه‌های باقی‌مانده تا خروج)">
+        <span class="dot-white"></span>
+        <span>سفید (شما): <strong id="whitePip">167</strong></span>
+        <span>| خروج: <strong id="whiteOffCount">0</strong>/15</span>
+      </div>
+      <div class="pill" title="شمارش پیپ حریف">
+        <span class="dot-black"></span>
+        <span>مشکی (حریف): <strong id="blackPip">167</strong></span>
+        <span>| خروج: <strong id="blackOffCount">0</strong>/15</span>
+      </div>
+    </div>
+
+    <div class="controls-group">
+      <select id="gameMode" onchange="initNewGame()">
+        <option value="ai-easy">تک‌نفره (هوش مصنوعی آسان)</option>
+        <option value="ai-medium" selected>تک‌نفره (هوش مصنوعی متوسط)</option>
+        <option value="ai-hard">تک‌نفره (هوش مصنوعی حرفه‌ای)</option>
+        <option value="pvp">دونفره آفلاین (دو بازیکن)</option>
+      </select>
+      <button class="btn" id="undoBtn" onclick="undoTurnMoves()" disabled>↩ بازگشت حرکت</button>
+      <button class="btn" id="soundBtn" onclick="toggleSound()">🔊 صدا</button>
+      <button class="btn btn-gold" onclick="initNewGame()">🔄 بازی جدید</button>
+    </div>
+  </div>
+
+  <div class="board-shell">
+    <div class="play-area">
+      <div class="half-board" id="leftHalf">
+        <div class="row-half row-top" id="rowTopLeft"></div>
+        <div class="row-half row-bottom" id="rowBottomLeft"></div>
+      </div>
+
+      <div class="center-bar">
+        <div class="bar-slot" id="blackBarSlot" onclick="handleBarClick('black')" title="مهره‌های خورده مشکی"></div>
+        <div class="hinge"></div>
+        <div class="hinge"></div>
+        <div class="bar-slot" id="whiteBarSlot" onclick="handleBarClick('white')" title="مهره‌های خورده سفید"></div>
+      </div>
+
+      <div class="half-board" id="rightHalf">
+        <div class="row-half row-top" id="rowTopRight"></div>
+        <div class="row-half row-bottom" id="rowBottomRight"></div>
+      </div>
+
+      <div class="dice-overlay-center">
+        <div class="dice-row" id="diceContainer" style="display: none;">
+          <div class="die-box" id="die1"></div>
+          <div class="die-box" id="die2"></div>
+        </div>
+        <button class="roll-action-btn" id="rollBtn" onclick="handleRollClick()">🎲 پرتاب تاس</button>
+      </div>
+    </div>
+
+    <div class="bear-off-column">
+      <div class="bear-tray top-tray" id="blackBearTray" onclick="handleBearOffClick('black')">
+        <div class="tray-label">خروج مشکی<br>(بالا راست)</div>
+        <div class="off-pieces-list" id="blackOffList"></div>
+      </div>
+
+      <div class="bear-tray bottom-tray" id="whiteBearTray" onclick="handleBearOffClick('white')">
+        <div class="off-pieces-list" id="whiteOffList"></div>
+        <div class="tray-label">خروج سفید<br>(پایین راست)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom-status">
+    <div class="status-msg" id="statusText">برای شروع بازی، دکمه «پرتاب تاس» را بزنید.</div>
+    <div class="direction-hint">مسیر سفید: از ۲۴ به سمت ۱ و خروج در پایین-راست | مسیر مشکی: از ۱ به سمت ۲۴ و خروج در بالا-راست</div>
+  </div>
+
+  <div class="modal-backdrop" id="winModal">
+    <div class="modal-card">
+      <h2 id="winTitle">پایان بازی!</h2>
+      <p id="winDesc"></p>
+      <button class="btn btn-gold" style="padding: 10px 24px; font-size: 15px;" onclick="closeModalAndRestart()">شروع دست جدید</button>
+    </div>
+  </div>
+
+<script>
+let soundEnabled = true;
+let audioCtx = null;
+
+function playDiceSound() {
+  if (!soundEnabled) return;
+  try {
+    if (!audioCtx) {
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      audioCtx = new AudioContext();
+    }
+    if (audioCtx.state === 'suspended') {
+      audioCtx.resume();
+    }
+
+    const hitTimes = [0, 0.11, 0.21, 0.30, 0.38];
+    hitTimes.forEach((delay, idx) => {
+      const t = audioCtx.currentTime + delay;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      const filter = audioCtx.createBiquadFilter();
+
+      osc.type = 'triangle';
+      const baseFreq = 260 + Math.random() * 140 + idx * 25;
+      osc.frequency.setValueAtTime(baseFreq, t);
+      osc.frequency.exponentialRampToValueAtTime(65, t + 0.045);
+
+      filter.type = 'bandpass';
+      filter.frequency.setValueAtTime(950, t);
+      filter.Q.setValueAtTime(2.5, t);
+
+      const volume = Math.max(0.08, 0.35 - idx * 0.055);
+      gain.gain.setValueAtTime(volume, t);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.05);
+
+      osc.connect(filter);
+      filter.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc.start(t);
+      osc.stop(t + 0.055);
+    });
+  } catch (e) {}
+}
+
+function playMoveSound() {
+  if (!soundEnabled) return;
+  try {
+    if (!audioCtx) {
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      audioCtx = new AudioContext();
+    }
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const t = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(190, t);
+    osc.frequency.exponentialRampToValueAtTime(75, t + 0.06);
+    gain.gain.setValueAtTime(0.25, t);
+    gain.gain.exponentialRampToValueAtTime(0.001, t + 0.065);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(t);
+    osc.stop(t + 0.07);
+  } catch (e) {}
+}
+
+function toggleSound() {
+  soundEnabled = !soundEnabled;
+  document.getElementById('soundBtn').textContent = soundEnabled ? '🔊 صدا' : '🔇 بی‌صدا';
+}
+
+let state = {
+  points: [],
+  bar: { white: 0, black: 0 },
+  off: { white: 0, black: 0 },
+  turn: 'white',
+  dice: [],
+  remainingDice: [],
+  selectedSource: null,
+  turnSnapshot: null,
+  isRolling: false,
+  gameOver: false,
+  aiTimer: null
+};
+
+function buildBoardDOM() {
+  const rowTopLeft = document.getElementById('rowTopLeft');
+  const rowTopRight = document.getElementById('rowTopRight');
+  const rowBottomLeft = document.getElementById('rowBottomLeft');
+  const rowBottomRight = document.getElementById('rowBottomRight');
+
+  rowTopLeft.innerHTML = '';
+  rowTopRight.innerHTML = '';
+  rowBottomLeft.innerHTML = '';
+  rowBottomRight.innerHTML = '';
+
+  for (let p = 13; p <= 18; p++) {
+    rowTopLeft.appendChild(createPointElement(p - 1, true));
+  }
+  for (let p = 19; p <= 24; p++) {
+    rowTopRight.appendChild(createPointElement(p - 1, true));
+  }
+  for (let p = 12; p >= 7; p--) {
+    rowBottomLeft.appendChild(createPointElement(p - 1, false));
+  }
+  for (let p = 6; p >= 1; p--) {
+    rowBottomRight.appendChild(createPointElement(p - 1, false));
+  }
+}
+
+function createPointElement(idx, isTop) {
+  const pointNum = idx + 1;
+  const div = document.createElement('div');
+  div.className = 'point';
+  div.id = `point-${idx}`;
+  div.onclick = () => handlePointClick(idx);
+
+  const isDarkTriangle = pointNum % 2 === 1;
+  const fillColor = isDarkTriangle ? '#8c2323' : '#b89463';
+
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('viewBox', '0 0 100 300');
+  svg.setAttribute('preserveAspectRatio', 'none');
+  svg.setAttribute('class', 'point-triangle');
+
+  const poly = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
+  poly.setAttribute('points', isTop ? '0,0 100,0 50,300' : '50,0 100,300 0,300');
+  poly.setAttribute('fill', fillColor);
+  svg.appendChild(poly);
+
+  const label = document.createElement('span');
+  label.className = 'point-num';
+  label.textContent = pointNum;
+
+  const stack = document.createElement('div');
+  stack.className = 'checkers-stack';
+  stack.id = `stack-${idx}`;
+
+  div.appendChild(svg);
+  div.appendChild(label);
+  div.appendChild(stack);
+  return div;
+}
+
+function initNewGame() {
+  if (state.aiTimer) {
+    clearTimeout(state.aiTimer);
+    state.aiTimer = null;
+  }
+
+  state.points = Array.from({ length: 24 }, () => ({ color: null, count: 0 }));
+
+  setPoint(23, 'white', 2);
+  setPoint(12, 'white', 5);
+  setPoint(7, 'white', 3);
+  setPoint(5, 'white', 5);
+
+  setPoint(0, 'black', 2);
+  setPoint(11, 'black', 5);
+  setPoint(16, 'black', 3);
+  setPoint(18, 'black', 5);
+
+  state.bar = { white: 0, black: 0 };
+  state.off = { white: 0, black: 0 };
+  state.turn = 'white';
+  state.dice = [];
+  state.remainingDice = [];
+  state.selectedSource = null;
+  state.turnSnapshot = null;
+  state.isRolling = false;
+  state.gameOver = false;
+
+  document.getElementById('winModal').classList.remove('open');
+  document.getElementById('diceContainer').style.display = 'none';
+  document.getElementById('rollBtn').style.display = 'inline-block';
+  document.getElementById('undoBtn').disabled = true;
+
+  setStatus('نوبت شماست (مهره‌های سفید). دکمه «پرتاب تاس» را بزنید.');
+  renderBoard();
+}
+
+function setPoint(idx, color, count) {
+  state.points[idx] = { color: count > 0 ? color : null, count };
+}
+
+function setStatus(text) {
+  document.getElementById('statusText').textContent = text;
+}
+
+function cloneBoardState(boardObj) {
+  return {
+    points: boardObj.points.map(p => ({ color: p.color, count: p.count })),
+    bar: { white: boardObj.bar.white, black: boardObj.bar.black },
+    off: { white: boardObj.off.white, black: boardObj.off.black }
+  };
+}
+
+function canPlayerBearOff(boardObj, player) {
+  if (boardObj.bar[player] > 0) return false;
+  if (player === 'white') {
+    for (let i = 6; i < 24; i++) {
+      if (boardObj.points[i].color === 'white' && boardObj.points[i].count > 0) return false;
+    }
+    return true;
+  } else {
+    for (let i = 0; i < 18; i++) {
+      if (boardObj.points[i].color === 'black' && boardObj.points[i].count > 0) return false;
+    }
+    return true;
+  }
+}
+
+function getSingleDieMoves(boardObj, player, dieVal) {
+  const moves = [];
+  const opp = player === 'white' ? 'black' : 'white';
+
+  if (boardObj.bar[player] > 0) {
+    const targetIdx = player === 'white' ? 24 - dieVal : dieVal - 1;
+    const targetPt = boardObj.points[targetIdx];
+    if (!targetPt.color || targetPt.color === player || targetPt.count === 1) {
+      moves.push({
+        from: 'bar',
+        to: targetIdx,
+        die: dieVal,
+        isHit: targetPt.color === opp && targetPt.count === 1
+      });
+    }
+    return moves;
+  }
+
+  const canBear = canPlayerBearOff(boardObj, player);
+
+  for (let i = 0; i < 24; i++) {
+    const pt = boardObj.points[i];
+    if (pt.color !== player || pt.count === 0) continue;
+
+    const targetIdx = player === 'white' ? i - dieVal : i + dieVal;
+
+    if (targetIdx >= 0 && targetIdx <= 23) {
+      const destPt = boardObj.points[targetIdx];
+      if (!destPt.color || destPt.color === player || destPt.count === 1) {
+        moves.push({
+          from: i,
+          to: targetIdx,
+          die: dieVal,
+          isHit: destPt.color === opp && destPt.count === 1
+        });
+      }
+    } else if (canBear) {
+      if (player === 'white') {
+        const exactDist = i + 1;
+        if (exactDist === dieVal) {
+          moves.push({ from: i, to: 'off', die: dieVal, isHit: false });
+        } else if (dieVal > exactDist) {
+          let hasHigher = false;
+          for (let h = i + 1; h <= 5; h++) {
+            if (boardObj.points[h].color === 'white' && boardObj.points[h].count > 0) {
+              hasHigher = true;
+              break;
+            }
+          }
+          if (!hasHigher) {
+            moves.push({ from: i, to: 'off', die: dieVal, isHit: false });
+          }
+        }
+      } else {
+        const exactDist = 24 - i;
+        if (exactDist === dieVal) {
+          moves.push({ from: i, to: 'off', die: dieVal, isHit: false });
+        } else if (dieVal > exactDist) {
+          let hasFurther = false;
+          for (let h = 18; h < i; h++) {
+            if (boardObj.points[h].color === 'black' && boardObj.points[h].count > 0) {
+              hasFurther = true;
+              break;
+            }
+          }
+          if (!hasFurther) {
+            moves.push({ from: i, to: 'off', die: dieVal, isHit: false });
+          }
+        }
+      }
+    }
+  }
+
+  return moves;
+}
+
+function applyMoveToBoard(boardObj, player, move) {
+  const next = cloneBoardState(boardObj);
+  const opp = player === 'white' ? 'black' : 'white';
+
+  if (move.from === 'bar') {
+    next.bar[player]--;
+  } else {
+    next.points[move.from].count--;
+    if (next.points[move.from].count === 0) {
+      next.points[move.from].color = null;
+    }
+  }
+
+  if (move.to === 'off') {
+    next.off[player]++;
+  } else {
+    const dest = next.points[move.to];
+    if (dest.color === opp && dest.count === 1) {
+      next.bar[opp]++;
+      dest.color = player;
+      dest.count = 1;
+    } else {
+      dest.color = player;
+      dest.count++;
+    }
+  }
+
+  return next;
+}
+
+function getLegalMoveSequences(boardObj, player, diceList) {
+  let allSequences = [];
+
+  function search(currBoard, remDice, seqSoFar) {
+    if (remDice.length === 0) {
+      allSequences.push({ moves: seqSoFar, finalBoard: currBoard });
+      return;
+    }
+
+    let movedAny = false;
+    const triedDiceValues = new Set();
+
+    for (let i = 0; i < remDice.length; i++) {
+      const d = remDice[i];
+      if (triedDiceValues.has(d)) continue;
+      triedDiceValues.add(d);
+
+      const singleMoves = getSingleDieMoves(currBoard, player, d);
+      if (singleMoves.length > 0) {
+        movedAny = true;
+        const nextRemDice = remDice.slice(0, i).concat(remDice.slice(i + 1));
+        for (const m of singleMoves) {
+          const nextBoard = applyMoveToBoard(currBoard, player, m);
+          search(nextBoard, nextRemDice, seqSoFar.concat([m]));
+        }
+      }
+    }
+
+    if (!movedAny) {
+      allSequences.push({ moves: seqSoFar, finalBoard: currBoard });
+    }
+  }
+
+  search(boardObj, diceList, []);
+
+  let maxLen = 0;
+  for (const s of allSequences) {
+    if (s.moves.length > maxLen) maxLen = s.moves.length;
+  }
+
+  if (maxLen === 0) return [];
+
+  let validSeqs = allSequences.filter(s => s.moves.length === maxLen);
+
+  if (maxLen === 1 && diceList.length === 2 && diceList[0] !== diceList[1]) {
+    const maxDie = Math.max(diceList[0], diceList[1]);
+    const hasMaxDieMove = validSeqs.some(s => s.moves[0].die === maxDie);
+    if (hasMaxDieMove) {
+      validSeqs = validSeqs.filter(s => s.moves[0].die === maxDie);
+    }
+  }
+
+  return validSeqs;
+}
+
+function getValidFirstMoves() {
+  if (state.remainingDice.length === 0 || state.gameOver || state.isRolling) return [];
+  const sequences = getLegalMoveSequences(state, state.turn, state.remainingDice);
+  const firstMoves = [];
+  const seenKeys = new Set();
+
+  for (const seq of sequences) {
+    if (seq.moves.length > 0) {
+      const m = seq.moves[0];
+      const key = `${m.from}->${m.to}`;
+      if (!seenKeys.has(key)) {
+        seenKeys.add(key);
+        firstMoves.push(m);
+      }
+    }
+  }
+  return firstMoves;
+}
+
+function handleRollClick() {
+  if (state.isRolling || state.gameOver) return;
+  if (state.remainingDice.length > 0) return;
+
+  const mode = document.getElementById('gameMode').value;
+  if (mode.startsWith('ai') && state.turn === 'black') return;
+
+  rollDiceForCurrentTurn();
+}
+
+function rollDiceForCurrentTurn() {
+  state.isRolling = true;
+  state.selectedSource = null;
+  document.getElementById('rollBtn').style.display = 'none';
+  document.getElementById('diceContainer').style.display = 'flex';
+
+  const d1El = document.getElementById('die1');
+  const d2El = document.getElementById('die2');
+  d1El.classList.remove('used', 'rolling');
+  d2El.classList.remove('used', 'rolling');
+  void d1El.offsetWidth;
+  d1El.classList.add('rolling');
+  d2El.classList.add('rolling');
+
+  playDiceSound();
+
+  const d1 = Math.floor(Math.random() * 6) + 1;
+  const d2 = Math.floor(Math.random() * 6) + 1;
+
+  let spinCount = 0;
+  const spinInterval = setInterval(() => {
+    renderDieFace(d1El, Math.floor(Math.random() * 6) + 1);
+    renderDieFace(d2El, Math.floor(Math.random() * 6) + 1);
+    spinCount++;
+    if (spinCount >= 6) {
+      clearInterval(spinInterval);
+      renderDieFace(d1El, d1);
+      renderDieFace(d2El, d2);
+      finalizeRoll(d1, d2);
+    }
+  }, 75);
+}
+
+function finalizeRoll(d1, d2) {
+  state.isRolling = false;
+  state.dice = [d1, d2];
+  state.remainingDice = d1 === d2 ? [d1, d1, d1, d1] : [d1, d2];
+  state.turnSnapshot = cloneBoardState(state);
+
+  const playerLabel = state.turn === 'white' ? 'سفید (شما)' : 'مشکی (حریف)';
+  const doubleLabel = d1 === d2 ? ` — جفت ${d1}! (۴ حرکت)` : '';
+  setStatus(`تاس ${playerLabel}: ${d1} و ${d2}${doubleLabel}`);
+
+  renderBoard();
+
+  const validMoves = getValidFirstMoves();
+  if (validMoves.length === 0) {
+    setStatus(`تاس ${playerLabel}: ${d1} و ${d2} — هیچ حرکت مجازی وجود ندارد!`);
+    state.remainingDice = [];
+    setTimeout(() => {
+      switchTurn();
+    }, 1300);
+    return;
+  }
+
+  const mode = document.getElementById('gameMode').value;
+  if (mode.startsWith('ai') && state.turn === 'black') {
+    state.aiTimer = setTimeout(() => {
+      executeAITurn();
+    }, 750);
+  }
+}
+
+function renderDieFace(el, val) {
+  const patterns = {
+    1: [4],
+    2: [2, 6],
+    3: [2, 4, 6],
+    4: [0, 2, 6, 8],
+    5: [0, 2, 4, 6, 8],
+    6: [0, 2, 3, 5, 6, 8]
+  };
+  el.innerHTML = '';
+  const activeIndices = patterns[val] || [];
+  for (let i = 0; i < 9; i++) {
+    const pip = document.createElement('div');
+    pip.className = 'pip' + (activeIndices.includes(i) ? ' show' : '') + ((val === 1 || val === 4) && activeIndices.includes(i) ? ' red' : '');
+    el.appendChild(pip);
+  }
+}
+
+function handleBarClick(color) {
+  if (state.isRolling || state.gameOver || state.remainingDice.length === 0) return;
+  if (state.turn !== color) return;
+  const mode = document.getElementById('gameMode').value;
+  if (mode.startsWith('ai') && state.turn === 'black') return;
+
+  if (state.bar[color] > 0) {
+    state.selectedSource = state.selectedSource === 'bar' ? null : 'bar';
+    renderBoard();
+  }
+}
+
+function handlePointClick(idx) {
+  if (state.isRolling || state.gameOver || state.remainingDice.length === 0) return;
+  const mode = document.getElementById('gameMode').value;
+  if (mode.startsWith('ai') && state.turn === 'black') return;
+
+  const validMoves = getValidFirstMoves();
+
+  if (state.selectedSource !== null) {
+    const move = validMoves.find(m => m.from === state.selectedSource && m.to === idx);
+    if (move) {
+      performMove(move);
+      return;
+    }
+  }
+
+  if (state.bar[state.turn] > 0) {
+    setStatus('ابتدا باید مهره خورده خود را از میانه تخته وارد بازی کنید.');
+    state.selectedSource = 'bar';
+    renderBoard();
+    return;
+  }
+
+  const hasMoveFromHere = validMoves.some(m => m.from === idx);
+  if (hasMoveFromHere) {
+    state.selectedSource = state.selectedSource === idx ? null : idx;
+    renderBoard();
+  } else if (state.points[idx].color === state.turn && state.points[idx].count > 0) {
+    setStatus('برای این مهره با تاس‌های فعلی حرکت مجازی وجود ندارد.');
+  }
+}
+
+function handleBearOffClick(color) {
+  if (state.isRolling || state.gameOver || state.remainingDice.length === 0) return;
+  if (state.turn !== color || state.selectedSource === null) return;
+  const mode = document.getElementById('gameMode').value;
+  if (mode.startsWith('ai') && state.turn === 'black') return;
+
+  const validMoves = getValidFirstMoves();
+  const move = validMoves.find(m => m.from === state.selectedSource && m.to === 'off');
+  if (move) {
+    performMove(move);
+  }
+}
+
+function performMove(move) {
+  const nextBoard = applyMoveToBoard(state, state.turn, move);
+  state.points = nextBoard.points;
+  state.bar = nextBoard.bar;
+  state.off = nextBoard.off;
+
+  const dieIdx = state.remainingDice.indexOf(move.die);
+  if (dieIdx !== -1) {
+    state.remainingDice.splice(dieIdx, 1);
+  }
+
+  state.selectedSource = null;
+  playMoveSound();
+
+  const mode = document.getElementById('gameMode').value;
+  if (!(mode.startsWith('ai') && state.turn === 'black')) {
+    document.getElementById('undoBtn').disabled = false;
+  }
+
+  renderBoard();
+
+  if (state.off[state.turn] === 15) {
+    declareWinner(state.turn);
+    return;
+  }
+
+  if (state.remainingDice.length === 0) {
+    setTimeout(() => switchTurn(), 500);
+  } else {
+    const nextMoves = getValidFirstMoves();
+    if (nextMoves.length === 0) {
+      setStatus('برای تاس باقی‌مانده حرکت مجازی نیست؛ نوبت منتقل می‌شود.');
+      state.remainingDice = [];
+      setTimeout(() => switchTurn(), 1100);
+    } else if (mode.startsWith('ai') && state.turn === 'black') {
+      state.aiTimer = setTimeout(() => executeAITurn(), 600);
+    }
+  }
+}
+
+function undoTurnMoves() {
+  if (!state.turnSnapshot || state.isRolling || state.gameOver) return;
+  const mode = document.getElementById('gameMode').value;
+  if (mode.startsWith('ai') && state.turn === 'black') return;
+
+  const snap = cloneBoardState(state.turnSnapshot);
+  state.points = snap.points;
+  state.bar = snap.bar;
+  state.off = snap.off;
+  state.remainingDice = state.dice[0] === state.dice[1]
+    ? [state.dice[0], state.dice[0], state.dice[0], state.dice[0]]
+    : [state.dice[0], state.dice[1]];
+  state.selectedSource = null;
+  document.getElementById('undoBtn').disabled = true;
+
+  setStatus('حرکات این نوبت به حالت اول بازگردانده شد.');
+  renderBoard();
+}
+
+function switchTurn() {
+  if (state.gameOver) return;
+  state.turn = state.turn === 'white' ? 'black' : 'white';
+  state.dice = [];
+  state.remainingDice = [];
+  state.selectedSource = null;
+  state.turnSnapshot = null;
+  document.getElementById('undoBtn').disabled = true;
+  document.getElementById('diceContainer').style.display = 'none';
+
+  const mode = document.getElementById('gameMode').value;
+  if (mode.startsWith('ai') && state.turn === 'black') {
+    document.getElementById('rollBtn').style.display = 'none';
+    setStatus('نوبت رایانه (مهره‌های مشکی) است...');
+    state.aiTimer = setTimeout(() => {
+      rollDiceForCurrentTurn();
+    }, 650);
+  } else {
+    document.getElementById('rollBtn').style.display = 'inline-block';
+    const name = state.turn === 'white' ? 'سفید (بازیکن اول)' : 'مشکی (بازیکن دوم)';
+    setStatus(`نوبت ${name} است. دکمه «پرتاب تاس» را بزنید.`);
+  }
+
+  renderBoard();
+}
+
+function executeAITurn() {
+  if (state.gameOver || state.turn !== 'black' || state.remainingDice.length === 0) return;
+
+  const mode = document.getElementById('gameMode').value;
+  const sequences = getLegalMoveSequences(state, 'black', state.remainingDice);
+  if (sequences.length === 0) {
+    state.remainingDice = [];
+    switchTurn();
+    return;
+  }
+
+  let chosenSeq = sequences[0];
+
+  if (mode === 'ai-easy') {
+    chosenSeq = sequences[Math.floor(Math.random() * sequences.length)];
+  } else {
+    let bestScore = -Infinity;
+    for (const seq of sequences) {
+      const score = evaluateBoardForBlack(seq.finalBoard, seq.moves, mode === 'ai-hard');
+      if (score > bestScore) {
+        bestScore = score;
+        chosenSeq = seq;
+      }
+    }
+  }
+
+  if (chosenSeq && chosenSeq.moves.length > 0) {
+    performMove(chosenSeq.moves[0]);
+  }
+}
+
+function evaluateBoardForBlack(boardObj, movesMade, isHard) {
+  let score = 0;
+
+  score += boardObj.off.black * 45;
+  score += boardObj.bar.white * 38;
+  score -= boardObj.bar.black * 55;
+
+  for (let i = 0; i < 24; i++) {
+    const pt = boardObj.points[i];
+    if (pt.color === 'black' && pt.count > 0) {
+      score += (i + 1) * 0.65 * pt.count;
+
+      if (pt.count >= 2) {
+        score += (i >= 16 ? 24 : 14);
+      } else if (pt.count === 1) {
+        const dangerPenalty = isHard ? (i >= 12 ? 22 : 13) : 10;
+        score -= dangerPenalty;
+      }
+    }
+  }
+
+  for (const m of movesMade) {
+    if (m.isHit) score += 20;
+  }
+
+  return score;
+}
+
+function declareWinner(winner) {
+  state.gameOver = true;
+  const loser = winner === 'white' ? 'black' : 'white';
+  const winnerName = winner === 'white' ? 'سفید (شما)' : 'مشکی (حریف)';
+
+  let winType = 'برد عادی (۱ امتیاز)';
+  if (state.off[loser] === 0) {
+    const loserInWinnerHome = winner === 'white'
+      ? state.points.slice(0, 6).some(p => p.color === loser && p.count > 0)
+      : state.points.slice(18, 24).some(p => p.color === loser && p.count > 0);
+
+    if (state.bar[loser] > 0 || loserInWinnerHome) {
+      winType = 'مارس سیاه / بک‌گمون (۳ امتیاز)!';
+    } else {
+      winType = 'مارس (۲ امتیاز)!';
+    }
+  }
+
+  document.getElementById('winTitle').textContent = `🏆 پیروزی ${winnerName}`;
+  document.getElementById('winDesc').textContent = `تبریک! بازیکن ${winnerName} تمام ۱۵ مهره خود را با موفقیت خارج کرد. نتیجه: ${winType}`;
+  document.getElementById('winModal').classList.add('open');
+  setStatus(`بازی تمام شد — برنده: ${winnerName} (${winType})`);
+}
+
+function closeModalAndRestart() {
+  initNewGame();
+}
+
+function calculatePips(player) {
+  let total = 0;
+  if (player === 'white') {
+    total += state.bar.white * 25;
+    for (let i = 0; i < 24; i++) {
+      if (state.points[i].color === 'white') {
+        total += state.points[i].count * (i + 1);
+      }
+    }
+  } else {
+    total += state.bar.black * 25;
+    for (let i = 0; i < 24; i++) {
+      if (state.points[i].color === 'black') {
+        total += state.points[i].count * (24 - i);
+      }
+    }
+  }
+  return total;
+}
+
+function renderBoard() {
+  const validMoves = getValidFirstMoves();
+  const movableSources = new Set(validMoves.map(m => m.from));
+  const validTargetsForSelected = new Set(
+    state.selectedSource !== null
+      ? validMoves.filter(m => m.from === state.selectedSource).map(m => m.to)
+      : []
+  );
+
+  for (let i = 0; i < 24; i++) {
+    const ptEl = document.getElementById(`point-${i}`);
+    const stackEl = document.getElementById(`stack-${i}`);
+    const data = state.points[i];
+
+    ptEl.classList.toggle('selected', state.selectedSource === i);
+    ptEl.classList.toggle('movable', movableSources.has(i));
+    ptEl.classList.toggle('valid-target', validTargetsForSelected.has(i));
+
+    stackEl.innerHTML = '';
+    if (data.color && data.count > 0) {
+      const visibleCount = Math.min(data.count, 5);
+      for (let c = 0; c < visibleCount; c++) {
+        const checker = document.createElement('div');
+        checker.className = `checker ${data.color}`;
+        if (c === visibleCount - 1 && data.count > 5) {
+          checker.textContent = data.count;
+        }
+        stackEl.appendChild(checker);
+      }
+    }
+  }
+
+  renderBarSlot('whiteBarSlot', 'white', state.bar.white, state.selectedSource === 'bar' && state.turn === 'white');
+  renderBarSlot('blackBarSlot', 'black', state.bar.black, state.selectedSource === 'bar' && state.turn === 'black');
+
+  renderOffTray('whiteOffList', 'whiteBearTray', 'white', state.off.white, validTargetsForSelected.has('off') && state.turn === 'white');
+  renderOffTray('blackOffList', 'blackBearTray', 'black', state.off.black, validTargetsForSelected.has('off') && state.turn === 'black');
+
+  if (state.dice.length === 2) {
+    const d1El = document.getElementById('die1');
+    const d2El = document.getElementById('die2');
+    if (state.dice[0] !== state.dice[1]) {
+      d1El.classList.toggle('used', !state.remainingDice.includes(state.dice[0]));
+      d2El.classList.toggle('used', !state.remainingDice.includes(state.dice[1]));
+    } else {
+      d1El.classList.toggle('used', state.remainingDice.length < 2);
+      d2El.classList.toggle('used', state.remainingDice.length === 0);
+    }
+  }
+
+  document.getElementById('whitePip').textContent = calculatePips('white');
+  document.getElementById('blackPip').textContent = calculatePips('black');
+  document.getElementById('whiteOffCount').textContent = state.off.white;
+  document.getElementById('blackOffCount').textContent = state.off.black;
+}
+
+function renderBarSlot(slotId, color, count, isSelected) {
+  const slot = document.getElementById(slotId);
+  slot.classList.toggle('selected', isSelected);
+  slot.innerHTML = '';
+  const showCount = Math.min(count, 4);
+  for (let i = 0; i < showCount; i++) {
+    const ch = document.createElement('div');
+    ch.className = `checker ${color}`;
+    ch.style.width = '34px';
+    if (i === showCount - 1 && count > 4) {
+      ch.textContent = count;
+    }
+    slot.appendChild(ch);
+  }
+}
+
+function renderOffTray(listId, trayId, color, count, isValidTarget) {
+  const tray = document.getElementById(trayId);
+  const list = document.getElementById(listId);
+  tray.classList.toggle('valid-target', isValidTarget);
+  list.innerHTML = '';
+  for (let i = 0; i < count; i++) {
+    const chip = document.createElement('div');
+    chip.className = `off-chip ${color}`;
+    list.appendChild(chip);
+  }
+}
+
+document.addEventListener('keydown', (e) => {
+  if (e.code === 'Space') {
+    e.preventDefault();
+    handleRollClick();
+  }
+});
+
+buildBoardDOM();
+initNewGame();
+</script>
+</body>
+</html>
+
