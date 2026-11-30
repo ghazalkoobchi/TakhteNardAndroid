@@ -1,0 +1,10 @@
+{
+  "name": "تخته نرد اصیل ایرانی",
+  "short_name": "تخته نرد",
+  "start_url": "./index.html",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#140b07",
+  "theme_color": "#3a1e0d",
+  "description": "بازی تخته نرد اصیل ایرانی تک‌نفره و دونفره با هوش مصنوعی و صدای واقعی تاس"
+}
