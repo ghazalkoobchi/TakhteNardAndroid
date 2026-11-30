@@ -1,7 +1,7 @@
 package ir.sunmedia.takhtenard
 
-import android.app.Activity
 import android.annotation.SuppressLint
+import android.app.Activity
 import android.graphics.Color
 import android.os.Bundle
 import android.view.View
@@ -10,9 +10,8 @@ import android.webkit.WebView
 import android.webkit.WebViewClient
 
 class MainActivity : Activity() {
-    @SuppressLint("SetJavaScriptEnabled")
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
+    @Suppress("DEPRECATION")
+    private fun enterImmersiveMode() {
         window.decorView.systemUiVisibility = (
             View.SYSTEM_UI_FLAG_FULLSCREEN or
                 View.SYSTEM_UI_FLAG_HIDE_NAVIGATION or
@@ -21,12 +20,16 @@ class MainActivity : Activity() {
                 View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN or
                 View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
             )
+    }
 
+    @SuppressLint("SetJavaScriptEnabled")
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enterImmersiveMode()
         val gameView = WebView(this).apply {
             setBackgroundColor(Color.rgb(20, 11, 7))
             settings.javaScriptEnabled = true
             settings.domStorageEnabled = true
-            // The packaged game is loaded from app assets and uses local JavaScript.
             settings.allowFileAccess = true
             settings.allowContentAccess = false
             webViewClient = WebViewClient()
@@ -34,5 +37,11 @@ class MainActivity : Activity() {
             loadUrl("file:///android_asset/index.html")
         }
         setContentView(gameView)
+    }
+
+    @Suppress("DEPRECATION")
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (hasFocus) enterImmersiveMode()
     }
 }

@@ -613,6 +613,19 @@
     margin-bottom: 20px;
     font-size: 14px;
   }
+
+  /* Full-screen mobile layout: use the actual visible viewport and fit the board. */
+  html, body { width: 100%; height: 100%; height: 100dvh; }
+  body { min-height: 0; padding: 4px 6px; justify-content: flex-start; gap: 6px; }
+  .top-bar { width: 100%; flex: 0 0 46px; height: 46px; padding: 0 8px; }
+  .board-shell { width: 100%; height: auto; min-height: 0; flex: 1 1 auto; }
+  .bottom-status { width: 100%; flex: 0 0 auto; }
+  @media (max-height: 420px) {
+    body { padding: 2px 4px; gap: 3px; }
+    .top-bar { height: 38px; flex-basis: 38px; }
+    .board-shell { padding: 6px; gap: 5px; }
+    .bottom-status { font-size: 11px; }
+  }
 </style>
 </head>
 <body>
@@ -1531,3 +1544,4 @@ initNewGame();
 </script>
 </body>
 </html>
+

@@ -1,0 +1,10 @@
+# Gradle caches and generated output
+.gradle/
+**/build/
+
+# Local Android SDK configuration
+local.properties
+
+# IDE metadata
+.idea/
+*.iml
