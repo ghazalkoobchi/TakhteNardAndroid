@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>تخته نرد اصیل ایرانی</title>
 <style>
   * {
@@ -614,17 +614,135 @@
     font-size: 14px;
   }
 
-  /* Full-screen mobile layout: use the actual visible viewport and fit the board. */
-  html, body { width: 100%; height: 100%; height: 100dvh; }
-  body { min-height: 0; padding: 4px 6px; justify-content: flex-start; gap: 6px; }
-  .top-bar { width: 100%; flex: 0 0 46px; height: 46px; padding: 0 8px; }
-  .board-shell { width: 100%; height: auto; min-height: 0; flex: 1 1 auto; }
-  .bottom-status { width: 100%; flex: 0 0 auto; }
-  @media (max-height: 420px) {
-    body { padding: 2px 4px; gap: 3px; }
-    .top-bar { height: 38px; flex-basis: 38px; }
-    .board-shell { padding: 6px; gap: 5px; }
-    .bottom-status { font-size: 11px; }
+  /* Fit the whole game to a phone while keeping touch targets readable. */
+  html, body { width: 100%; min-height: 100%; }
+  body {
+    height: 100dvh;
+    padding: 4px 6px;
+    justify-content: flex-start;
+    gap: 5px;
+  }
+  .top-bar { width: 100%; flex: 0 0 44px; height: 44px; padding: 0 8px; }
+  .board-shell { width: 100%; height: auto; min-height: 0; flex: 1 1 auto; padding: 8px; gap: 6px; }
+  .center-bar { width: 36px; padding: 10px 3px; }
+  .bear-off-column { width: 62px; gap: 6px; }
+  .bottom-status { width: 100%; flex: 0 0 auto; height: 30px; padding: 0 10px; font-size: 11px; }
+  .direction-hint { font-size: 10px; }
+
+  @media (orientation: landscape) {
+    .brand { font-size: 13px; }
+    .score-pills { gap: 5px; font-size: 10px; }
+    .pill { gap: 4px; padding: 3px 6px; }
+    .controls-group { gap: 4px; }
+    select, .btn { padding: 5px 7px; font-size: 11px; }
+    .checker { max-width: 44px; font-size: 11px; }
+    .tray-label { font-size: 9px; }
+    @media (max-height: 440px) {
+      body { padding: 2px 4px; gap: 3px; }
+      .top-bar { height: 38px; flex-basis: 38px; }
+      .board-shell { padding: 5px; gap: 4px; }
+      .center-bar { width: 30px; padding: 6px 2px; }
+      .bear-off-column { width: 52px; }
+      .bottom-status { height: 24px; font-size: 9px; }
+      .direction-hint { font-size: 8px; }
+    }
+  }
+
+  @media (orientation: portrait) {
+    body {
+      height: 100dvh;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      overflow-y: auto;
+      align-items: stretch;
+      padding: 6px;
+      gap: 6px;
+    }
+    .top-bar {
+      height: auto;
+      flex: 0 0 auto;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 7px;
+      padding: 8px;
+    }
+    .brand { justify-content: center; font-size: 17px; }
+    .score-pills {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 4px;
+      font-size: clamp(9px, 2.8vw, 12px);
+    }
+    .pill { justify-content: center; flex-wrap: wrap; gap: 3px; padding: 5px 3px; text-align: center; }
+    .dot-white, .dot-black { width: 10px; height: 10px; }
+    .controls-group {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 5px;
+      width: 100%;
+    }
+    .controls-group select { grid-column: 1 / -1; width: 100%; min-width: 0; }
+    .controls-group select, .controls-group .btn {
+      min-height: 36px;
+      padding: 5px 6px;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+    .board-shell {
+      flex: 0 0 auto;
+      flex-direction: column;
+      padding: 6px;
+      gap: 6px;
+      border-radius: 12px;
+    }
+    .play-area {
+      width: 100%;
+      height: min(52dvh, 560px);
+      min-height: 330px;
+      flex: 0 0 auto;
+    }
+    .center-bar { width: clamp(24px, 8vw, 32px); padding: 8px 2px; }
+    .hinge { width: 10px; height: 28px; }
+    .bar-slot { min-height: 44px; gap: 2px; }
+    .row-top .checkers-stack { margin-top: 9px; }
+    .row-bottom .checkers-stack { margin-bottom: 9px; }
+    .checker { width: 84%; max-width: 34px; border-width: 1px; font-size: 10px; }
+    .point-num { font-size: 9px; }
+    .point.valid-target::after { width: 18px; height: 18px; border-width: 2px; }
+    .die-box { width: clamp(42px, 12vw, 54px); height: clamp(42px, 12vw, 54px); padding: 6px; }
+    .pip { width: 8px; height: 8px; }
+    .pip.red { width: 10px; height: 10px; }
+    .roll-action-btn { padding: 8px 16px; font-size: 14px; }
+    .bear-off-column {
+      width: 100%;
+      height: 58px;
+      flex-direction: row;
+      gap: 6px;
+    }
+    .bear-tray, .bear-tray.top-tray { flex-direction: row; justify-content: space-around; padding: 3px 6px; }
+    .tray-label { font-size: 9px; margin: 0; }
+    .off-pieces-list { width: auto; height: 100%; flex-direction: row; gap: 2px; }
+    .off-chip { width: 7px; height: 72%; }
+    .bottom-status {
+      height: auto;
+      min-height: 44px;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 3px;
+      padding: 7px 9px;
+      font-size: 10px;
+      line-height: 1.35;
+    }
+    .direction-hint { font-size: 9px; }
+  }
+
+  @media (orientation: portrait) and (max-height: 740px) {
+    .top-bar { gap: 4px; padding: 6px; }
+    .brand { font-size: 15px; }
+    .play-area { height: 48dvh; min-height: 270px; }
+    .bear-off-column { height: 48px; }
+    .bottom-status { min-height: 38px; padding: 5px 8px; }
   }
 </style>
 </head>
