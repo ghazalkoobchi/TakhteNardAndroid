@@ -177,7 +177,6 @@
     align-items: center;
     justify-content: center;
     overflow: hidden;
-    container-type: size;
   }
 
   #boardShell {
@@ -186,31 +185,68 @@
     height: auto;
     min-height: 0;
     flex: 0 0 auto;
-    aspect-ratio: 3 / 1;
     background: var(--board-border);
-    border: 4px solid var(--gold);
-    border-radius: 14px;
+    border: var(--board-frame-width, 4px) solid var(--gold);
+    border-radius: var(--board-radius, 14px);
     box-shadow: 0 18px 45px rgba(0, 0, 0, 0.75), inset 0 0 18px rgba(0, 0, 0, 0.65);
     display: flex;
     align-items: stretch;
-    padding: 7px;
-    gap: 5px;
+    padding: var(--board-padding, 7px);
+    gap: var(--board-gap, 5px);
     position: relative;
-    container-type: size;
+  }
+
+  #boardShell.portrait-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: var(--tray-height) minmax(0, 1fr) var(--center-bar-height) minmax(0, 1fr) var(--tray-height);
+    gap: var(--board-gap);
+  }
+
+  #boardShell.portrait-layout #leftTray { grid-row: 1; grid-column: 1; }
+  #boardShell.portrait-layout #leftHalf { grid-row: 2; grid-column: 1; }
+  #boardShell.portrait-layout #centerBar { grid-row: 3; grid-column: 1; }
+  #boardShell.portrait-layout #rightHalf { grid-row: 4; grid-column: 1; }
+  #boardShell.portrait-layout #rightTray { grid-row: 5; grid-column: 1; }
+
+  #boardShell.portrait-layout .bearoff-tray {
+    width: 100%;
+    min-width: 0;
+    height: var(--tray-height);
+    min-height: var(--tray-height);
+    flex-direction: row;
+  }
+
+  #boardShell.portrait-layout .bearoff-half {
+    flex-direction: row;
+  }
+
+  #boardShell.portrait-layout .center-bar {
+    width: 100%;
+    min-width: 0;
+    height: var(--center-bar-height);
+    min-height: var(--center-bar-height);
+    flex-direction: row;
+    padding: 0 var(--bar-padding);
+    border: 0;
+    border-top: 1px solid rgba(212, 175, 55, 0.35);
+    border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+  }
+
+  #boardShell.portrait-layout .bar-stack {
+    flex-direction: row;
   }
 
   .bearoff-tray {
-    width: 26px;
-    min-width: 26px;
-    width: clamp(20px, 3.2cqw, 38px);
-    min-width: clamp(20px, 3.2cqw, 38px);
+    width: var(--tray-width, 26px);
+    min-width: var(--tray-width, 26px);
     background: rgba(0, 0, 0, 0.38);
     border: 1px solid rgba(212, 175, 55, 0.35);
     border-radius: 7px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding: 4px 2px;
+    padding: var(--tray-padding-y, 4px) var(--tray-padding-x, 2px);
     cursor: pointer;
   }
 
@@ -234,7 +270,7 @@
   }
 
   .borne-chip {
-    width: 72%;
+    width: var(--borne-chip-width, 18px);
     aspect-ratio: 3 / 1;
     border-radius: 3px;
     border: 1px solid rgba(255,255,255,0.3);
@@ -244,7 +280,7 @@
     flex: 1;
     background: var(--board-field);
     border-radius: 8px;
-    border: 1.5px solid rgba(212, 175, 55, 0.28);
+    border: var(--half-border-width, 1.5px) solid rgba(212, 175, 55, 0.28);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -254,8 +290,8 @@
   }
 
   .points-row {
-    flex: 0 0 48%;
-    height: 48%;
+    flex: 0 0 var(--point-row-share, 48%);
+    height: var(--point-row-share, 48%);
     display: flex;
     width: 100%;
   }
@@ -280,10 +316,8 @@
   .point.valid-target::after {
     content: "";
     position: absolute;
-    width: 14px;
-    height: 14px;
-    width: clamp(10px, 2cqh, 18px);
-    height: clamp(10px, 2cqh, 18px);
+    width: var(--target-marker-size, 14px);
+    height: var(--target-marker-size, 14px);
     border-radius: 50%;
     background: rgba(56, 189, 248, 0.9);
     box-shadow: 0 0 12px #38bdf8, 0 0 20px #38bdf8;
@@ -291,85 +325,65 @@
   }
 
   .points-row-top .point.valid-target::after {
-    bottom: 6px;
-    bottom: 1.5cqh;
+    bottom: var(--target-marker-inset, 6px);
   }
 
   .points-row-bottom .point.valid-target::after {
-    top: 6px;
-    top: 1.5cqh;
+    top: var(--target-marker-inset, 6px);
   }
 
   .checkers-column {
-    position: relative;
+    position: absolute;
+    inset: 0;
     z-index: 10;
     width: 100%;
     height: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-start;
-    padding: 0;
-  }
-
-  .points-row-bottom .checkers-column {
-    flex-direction: column-reverse;
-    justify-content: flex-start;
+    pointer-events: none;
   }
 
   .checker {
     width: 88%;
-    width: min(100%, 17.5cqh);
+    height: auto;
     aspect-ratio: 1 / 1;
     border-radius: 50%;
-    position: relative;
+    position: absolute;
+    left: 0;
+    top: 0;
+    pointer-events: none;
     flex-shrink: 0;
     transition: transform 0.16s ease, box-shadow 0.16s ease;
     display: flex;
     align-items: center;
     justify-content: center;
     font-weight: 800;
-    font-size: 0.78rem;
-    font-size: clamp(0.65rem, 2cqh, 0.9rem);
-  }
-
-  .points-row-top .checker + .checker {
-    margin-top: -62%;
-    margin-top: -10.4cqh;
-  }
-
-  .points-row-bottom .checker + .checker {
-    margin-bottom: -62%;
-    margin-bottom: -10.4cqh;
+    font-size: var(--checker-label-size, 0.78rem);
   }
 
   .checker.p1 {
     background: radial-gradient(circle at 35% 30%, var(--checker-1-top) 0%, var(--checker-1-mid) 65%, var(--checker-1-edge) 100%);
-    box-shadow: 0 4px 7px rgba(0, 0, 0, 0.65), inset 0 0 0 3px rgba(255, 255, 255, 0.35), inset 0 0 8px rgba(0, 0, 0, 0.25);
+    box-shadow: 0 var(--checker-shadow-y, 4px) var(--checker-shadow-blur, 7px) rgba(0, 0, 0, 0.65), inset 0 0 0 var(--checker-rim-width, 3px) rgba(255, 255, 255, 0.35), inset 0 0 var(--checker-inner-blur, 8px) rgba(0, 0, 0, 0.25);
     color: #2c1b0e;
   }
 
   .checker.p2 {
     background: radial-gradient(circle at 35% 30%, var(--checker-2-top) 0%, var(--checker-2-mid) 65%, var(--checker-2-edge) 100%);
-    box-shadow: 0 4px 7px rgba(0, 0, 0, 0.75), inset 0 0 0 3px rgba(255, 255, 255, 0.15), inset 0 0 8px rgba(0, 0, 0, 0.55);
+    box-shadow: 0 var(--checker-shadow-y, 4px) var(--checker-shadow-blur, 7px) rgba(0, 0, 0, 0.75), inset 0 0 0 var(--checker-rim-width, 3px) rgba(255, 255, 255, 0.15), inset 0 0 var(--checker-inner-blur, 8px) rgba(0, 0, 0, 0.55);
     color: #f8f2e4;
   }
 
   .checker.movable {
-    box-shadow: 0 0 0 2.5px var(--gold-bright), 0 4px 10px rgba(212, 175, 55, 0.6);
+    box-shadow: 0 0 0 var(--checker-highlight-width, 2.5px) var(--gold-bright), 0 var(--checker-shadow-y, 4px) var(--checker-highlight-blur, 10px) rgba(212, 175, 55, 0.6);
   }
 
   .checker.selected {
     transform: scale(1.16);
     z-index: 30 !important;
-    box-shadow: 0 0 0 3px #38bdf8, 0 0 18px rgba(56, 189, 248, 0.9);
+    box-shadow: 0 0 0 var(--checker-selected-width, 3px) #38bdf8, 0 0 var(--checker-selected-blur, 18px) rgba(56, 189, 248, 0.9);
   }
 
   .center-bar {
-    width: 22px;
-    min-width: 22px;
-    width: clamp(20px, 2.4cqw, 30px);
-    min-width: clamp(20px, 2.4cqw, 30px);
+    width: var(--center-bar-width, 22px);
+    min-width: var(--center-bar-width, 22px);
     background: linear-gradient(90deg, #1b0f08 0%, #361e10 50%, #1b0f08 100%);
     border-left: 1px solid rgba(212, 175, 55, 0.35);
     border-right: 1px solid rgba(212, 175, 55, 0.35);
@@ -378,7 +392,7 @@
     flex-direction: column;
     align-items: center;
     justify-content: space-between;
-    padding: 8px 0;
+    padding: var(--bar-padding, 8px) 0;
     cursor: pointer;
   }
 
@@ -386,14 +400,12 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 4px;
+    gap: var(--bar-stack-gap, 4px);
   }
 
   .bar-checker {
-    width: 20px;
-    height: 20px;
-    width: clamp(16px, 1.8cqw, 22px);
-    height: auto;
+    width: var(--bar-checker-size, 20px);
+    height: var(--bar-checker-size, 20px);
     aspect-ratio: 1 / 1;
     border-radius: 50%;
     font-size: 0.68rem;
@@ -401,6 +413,40 @@
     display: flex;
     align-items: center;
     justify-content: center;
+  }
+
+  @media (max-width: 700px) and (orientation: portrait) {
+    header {
+      height: auto;
+      min-height: 48px;
+      flex-wrap: wrap;
+      justify-content: flex-start;
+      padding: 5px 8px;
+    }
+    .brand-title { max-width: calc(100% - 48px); font-size: 0.86rem; }
+    .hud-group { width: 100%; justify-content: flex-end; gap: 5px; }
+    .status-pill { padding: 3px 6px; font-size: 0.68rem; }
+    main { padding: 4px 6px; gap: 5px; }
+    .banner-msg { font-size: 0.7rem; }
+    .bottom-controls { padding: 4px; }
+    #settingsMenu { left: 8px; bottom: 56px; width: min(315px, calc(100vw - 16px)); }
+  }
+
+  @media (max-height: 430px) and (orientation: landscape) {
+    header { height: 38px; min-height: 38px; padding: 0 7px; }
+    .language-quick-btn { width: 30px; height: 30px; }
+    .brand-title { font-size: 0.78rem; }
+    .status-pill { padding: 2px 6px; font-size: 0.68rem; }
+    .btn { padding: 4px 7px; font-size: 0.7rem; }
+    main { padding: 2px 5px; gap: 3px; }
+    .banner-msg { padding: 2px 10px; font-size: 0.68rem; }
+    .bottom-controls { padding: 2px 5px; }
+  }
+
+  @media (min-width: 701px) and (min-height: 600px) {
+    header { padding-inline: clamp(12px, 2vw, 28px); }
+    main { padding: 10px clamp(12px, 2vw, 28px); gap: 10px; }
+    .bottom-controls { padding: 8px clamp(12px, 2vw, 28px); }
   }
 
   .dice-arena {
@@ -415,10 +461,8 @@
   }
 
   .die-3d-wrap {
-    width: 38px;
-    height: 38px;
-    width: clamp(28px, 5cqh, 44px);
-    height: clamp(28px, 5cqh, 44px);
+    width: var(--die-size, 38px);
+    height: var(--die-size, 38px);
     perspective: 420px;
   }
 
@@ -450,18 +494,18 @@
     inset: 0;
     background: radial-gradient(circle at 30% 30%, #fffdf8 0%, #ede2c8 75%, #cbb894 100%);
     border: 1.5px solid #bfa77a;
-    border-radius: 7px;
+    border-radius: var(--die-radius, 7px);
     box-shadow: inset 0 0 6px rgba(120, 90, 45, 0.35), 0 4px 10px rgba(0, 0, 0, 0.55);
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     grid-template-rows: repeat(3, 1fr);
-    padding: 5px;
+    padding: var(--die-padding, 5px);
     place-items: center;
   }
 
   .pip {
-    width: 6px;
-    height: 6px;
+    width: var(--die-pip-size, 6px);
+    height: var(--die-pip-size, 6px);
     border-radius: 50%;
     background: #1f140d;
     box-shadow: inset 0 1px 1px rgba(255,255,255,0.3);
@@ -469,8 +513,8 @@
 
   .pip.red {
     background: #9e1b1b;
-    width: 7px;
-    height: 7px;
+    width: var(--die-pip-large, 7px);
+    height: var(--die-pip-large, 7px);
   }
 
   .banner-msg {
@@ -731,6 +775,52 @@
     ja: { dir:"ltr", title:"本格ペルシャ・バックギャモン", white:"白", black:"黒", roll:"振る", new:"新規", settings:"設定", undo:"一手戻す", lang:"言語", mode:"対戦モード", bTheme:"ボード", cMat:"駒の素材", hintsOn:"ヒント: ON", hintsOff:"ヒント: OFF", soundOn:"効果音: ON", soundOff:"効果音: OFF", rules:"ルール", newGame:"新しいゲーム", rollPrompt:"サイコロを振ってください！", yourTurn:"あなたの番です — 駒を選択。", aiTurn:"AIが思考中...", noMoves:"動かせる駒がありません！", winP1:"白の勝ちです！", winP2:"黒の勝ちです！" },
     ur: { dir:"rtl", title:"اصیل فارسی تختہ نرد", white:"سفید", black:"سیاہ", roll:"پانسہ", new:"نیا", settings:"ترتیبات", undo:"آخری چال واپس لیں", lang:"زبان", mode:"گیم موڈ", bTheme:"بورڈ ڈیزائن", cMat:"مہرے", hintsOn:"رہنمائی: آن", hintsOff:"رہنمائی: آف", soundOn:"آواز: آن", soundOff:"آواز: آف", rules:"قوانین", newGame:"نیا کھیل", rollPrompt:"باری شروع کرنے کے لیے پانسہ پھینکیں!", yourTurn:"آپ کی باری ہے — مہرہ منتخب کریں۔", aiTurn:"کمپیوٹر سوچ رہا ہے...", noMoves:"کوئی چال ممکن نہیں!", winP1:"سفید جیت گیا!", winP2:"سیاہ جیت گیا!" }
   };
+
+  // Board dimensions share one normalized coordinate system. The outer ratio is
+  // derived from the desired point shape and the space occupied by the frame,
+  // trays, center bar, gaps, and two six-point halves.
+  const BOARD_GEOMETRY = Object.freeze({
+    widthUnits: 1000,
+    pointsPerHalf: 6,
+    // At 3:1 triangle height/point width, the full framed board resolves to
+    // roughly 2.1:1, close to the broad proportion used by real backgammon boards.
+    pointTriangleAspect: 3.0,
+    portraitPointTriangleAspect: 3.0,
+    pointRowShare: 0.48,
+    checkerWidthOfPoint: 0.88,
+    maxStackHeightOfPoint: 0.82,
+    maxVisibleCheckers: 5,
+    frameUnits: 6,
+    paddingUnits: 8,
+    gapUnits: 4,
+    halfBorderUnits: 2,
+    trayUnits: 30,
+    centerBarUnits: 24,
+    maxBoardWidth: 1180
+  });
+
+  function getBoardDesignSize(isPortrait) {
+    const g = BOARD_GEOMETRY;
+    const pointAspect = isPortrait ? g.portraitPointTriangleAspect : g.pointTriangleAspect;
+    const frameAndPadding = 2 * g.frameUnits + 2 * g.paddingUnits;
+    if (isPortrait) {
+      const fieldWidth = g.widthUnits - frameAndPadding - 2 * g.halfBorderUnits;
+      const pointWidth = fieldWidth / g.pointsPerHalf;
+      const pointRowHeight = pointWidth * pointAspect;
+      const halfHeight = pointRowHeight / g.pointRowShare;
+      const heightUnits = frameAndPadding + 2 * g.halfBorderUnits +
+        2 * halfHeight + g.centerBarUnits + 2 * g.trayUnits + 4 * g.gapUnits;
+      return { widthUnits: g.widthUnits, heightUnits, pointAspect };
+    }
+
+    const horizontalChrome = frameAndPadding + 4 * g.gapUnits + 2 * g.trayUnits +
+      g.centerBarUnits + 4 * g.halfBorderUnits;
+    const pointWidth = (g.widthUnits - horizontalChrome) / (g.pointsPerHalf * 2);
+    const pointRowHeight = pointWidth * pointAspect;
+    const fieldHeight = pointRowHeight / g.pointRowShare;
+    const heightUnits = fieldHeight + frameAndPadding + 2 * g.halfBorderUnits;
+    return { widthUnits: g.widthUnits, heightUnits, pointAspect };
+  }
 
   const MUSIC_LABELS = {
     en: ["Background music: ON", "Background music: OFF"],
@@ -1313,11 +1403,14 @@
       r.nums.forEach((pt, idx) => {
         const ptDiv = document.createElement("div");
         ptDiv.className = "point" + (state.hints && validTargets.has(pt) ? " valid-target" : "");
+        ptDiv.dataset.point = String(pt);
+        ptDiv.dataset.row = r.top ? "top" : "bottom";
         ptDiv.onclick = () => handlePointClick(pt);
 
         const color = (pt % 2 === 1) ? "var(--point-a)" : "var(--point-b)";
-        const poly = r.top ? "0,0 100,0 50,100" : "50,0 100,100 0,100";
-        ptDiv.innerHTML = `<svg class="tri" viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points="${poly}" fill="${color}" /></svg>`;
+        const triangleHeight = 100 * getCurrentBoardPointAspect();
+        const poly = r.top ? `0,0 100,0 50,${triangleHeight}` : `50,0 100,${triangleHeight} 0,${triangleHeight}`;
+        ptDiv.innerHTML = `<svg class="tri" viewBox="0 0 100 ${triangleHeight}" preserveAspectRatio="xMidYMid meet"><polygon points="${poly}" fill="${color}" /></svg>`;
 
         const col = document.createElement("div");
         col.className = "checkers-column";
@@ -1346,6 +1439,7 @@
         r.el.appendChild(ptDiv);
       });
     });
+    requestAnimationFrame(layoutCheckerStacks);
 
     // Center Bar
     const p1Bar = document.getElementById("p1BarStack");
@@ -1481,22 +1575,91 @@
     document.getElementById("rulesModal").classList.remove("open");
   };
 
+  let currentBoardPointAspect = BOARD_GEOMETRY.pointTriangleAspect;
+  function getCurrentBoardPointAspect() { return currentBoardPointAspect; }
+
+  function layoutCheckerStacks() {
+    const g = BOARD_GEOMETRY;
+    document.querySelectorAll(".point").forEach(point => {
+      const column = point.querySelector(".checkers-column");
+      const checkers = column ? Array.from(column.querySelectorAll(".checker")) : [];
+      if (!checkers.length) return;
+      const rect = point.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const diameter = Math.min(rect.width * g.checkerWidthOfPoint, rect.height * 0.30);
+      const stackHeight = Math.min(rect.height * g.maxStackHeightOfPoint,
+        diameter + (checkers.length - 1) * diameter * 0.78);
+      const step = checkers.length > 1 ? (stackHeight - diameter) / (checkers.length - 1) : 0;
+      const row = point.dataset.row;
+      const edgeInset = Math.max(0, (rect.height - stackHeight) / 2);
+      checkers.forEach((checker, index) => {
+        const offset = edgeInset + index * step;
+        checker.style.width = `${diameter}px`;
+        checker.style.height = `${diameter}px`;
+        checker.style.left = `${(rect.width - diameter) / 2}px`;
+        checker.style.top = row === "top" ? `${offset}px` : "auto";
+        checker.style.bottom = row === "bottom" ? `${offset}px` : "auto";
+        checker.style.zIndex = String(index + 1);
+      });
+    });
+  }
+
   const boardStage = document.getElementById("boardStage");
   const boardShell = document.getElementById("boardShell");
-  const boardAspectRatio = 3;
   function fitBoardToAvailableSpace() {
     const stage = boardStage.getBoundingClientRect();
     if (!stage.width || !stage.height) return;
-    const maxWidth = parseFloat(getComputedStyle(boardShell).maxWidth) || stage.width;
-    const width = Math.min(stage.width, stage.height * boardAspectRatio, maxWidth);
-    boardShell.style.width = `${width}px`;
-    boardShell.style.height = `${width / boardAspectRatio}px`;
+    const isPortrait = window.matchMedia("(orientation: portrait)").matches;
+    const design = getBoardDesignSize(isPortrait);
+    currentBoardPointAspect = design.pointAspect;
+    boardShell.classList.toggle("portrait-layout", isPortrait);
+    const scale = Math.min(stage.width / design.widthUnits, stage.height / design.heightUnits,
+      BOARD_GEOMETRY.maxBoardWidth / design.widthUnits);
+    if (!Number.isFinite(scale) || scale <= 0) return;
+    boardShell.style.width = `${design.widthUnits * scale}px`;
+    boardShell.style.height = `${design.heightUnits * scale}px`;
+    const vars = {
+      "--board-frame-width": BOARD_GEOMETRY.frameUnits * scale,
+      "--board-padding": BOARD_GEOMETRY.paddingUnits * scale,
+      "--board-gap": BOARD_GEOMETRY.gapUnits * scale,
+      "--tray-width": BOARD_GEOMETRY.trayUnits * scale,
+      "--tray-height": BOARD_GEOMETRY.trayUnits * scale,
+      "--tray-padding-y": 4 * scale,
+      "--tray-padding-x": 2 * scale,
+      "--center-bar-width": BOARD_GEOMETRY.centerBarUnits * scale,
+      "--center-bar-height": BOARD_GEOMETRY.centerBarUnits * scale,
+      "--half-border-width": BOARD_GEOMETRY.halfBorderUnits * scale,
+      "--point-row-share": `${BOARD_GEOMETRY.pointRowShare * 100}%`,
+      "--target-marker-size": 18 * scale,
+      "--target-marker-inset": 8 * scale,
+      "--checker-label-size": `${Math.max(9, 15 * scale)}px`,
+      "--checker-shadow-y": `${4 * scale}px`,
+      "--checker-shadow-blur": `${7 * scale}px`,
+      "--checker-rim-width": `${Math.max(1, 3 * scale)}px`,
+      "--checker-inner-blur": `${8 * scale}px`,
+      "--checker-highlight-width": `${2.5 * scale}px`,
+      "--checker-highlight-blur": `${10 * scale}px`,
+      "--checker-selected-width": `${3 * scale}px`,
+      "--checker-selected-blur": `${18 * scale}px`,
+      "--bar-padding": `${8 * scale}px`,
+      "--bar-stack-gap": `${4 * scale}px`,
+      "--bar-checker-size": `${20 * scale}px`,
+      "--borne-chip-width": `${18 * scale}px`,
+      "--die-size": `${38 * scale}px`,
+      "--die-radius": `${7 * scale}px`,
+      "--die-padding": `${5 * scale}px`,
+      "--die-pip-size": `${Math.max(3, 6 * scale)}px`,
+      "--die-pip-large": `${Math.max(4, 7 * scale)}px`
+    };
+    Object.entries(vars).forEach(([name, value]) => boardShell.style.setProperty(name, typeof value === "number" ? `${value}px` : value));
+    requestAnimationFrame(layoutCheckerStacks);
   }
   if ("ResizeObserver" in window) {
     new ResizeObserver(fitBoardToAvailableSpace).observe(boardStage);
   }
   window.addEventListener("resize", fitBoardToAvailableSpace, { passive: true });
   window.addEventListener("orientationchange", fitBoardToAvailableSpace, { passive: true });
+  window.addEventListener("resize", () => requestAnimationFrame(layoutCheckerStacks), { passive: true });
   fitBoardToAvailableSpace();
 
   // Browsers require a user gesture before audio can start; start the enabled music on first touch.
