@@ -52,8 +52,10 @@
   }
 
   header {
-    height: 48px;
-    min-height: 48px;
+    height: clamp(42px, 10vh, 54px);
+    height: clamp(42px, 10dvh, 54px);
+    min-height: 42px;
+    flex: 0 0 auto;
     background: linear-gradient(180deg, #2b180d 0%, #1a0e08 100%);
     border-bottom: 1.5px solid rgba(212, 175, 55, 0.45);
     display: flex;
@@ -156,13 +158,26 @@
   main {
     flex: 1 1 0%;
     min-height: 0;
+    min-width: 0;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: flex-start;
     padding: 6px 8px;
-    gap: 5px;
+    gap: clamp(4px, 1vh, 10px);
     overflow: hidden;
+  }
+
+  #boardStage {
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    flex: 1 1 0%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    container-type: size;
   }
 
   #boardShell {
@@ -170,7 +185,8 @@
     max-width: 1180px;
     height: auto;
     min-height: 0;
-    flex: 1 1 auto;
+    flex: 0 0 auto;
+    aspect-ratio: 3 / 1;
     background: var(--board-border);
     border: 4px solid var(--gold);
     border-radius: 14px;
@@ -186,6 +202,8 @@
   .bearoff-tray {
     width: 26px;
     min-width: 26px;
+    width: clamp(20px, 3.2cqw, 38px);
+    min-width: clamp(20px, 3.2cqw, 38px);
     background: rgba(0, 0, 0, 0.38);
     border: 1px solid rgba(212, 175, 55, 0.35);
     border-radius: 7px;
@@ -216,8 +234,8 @@
   }
 
   .borne-chip {
-    width: 18px;
-    height: 6px;
+    width: 72%;
+    aspect-ratio: 3 / 1;
     border-radius: 3px;
     border: 1px solid rgba(255,255,255,0.3);
   }
@@ -236,7 +254,8 @@
   }
 
   .points-row {
-    height: 47%;
+    flex: 0 0 48%;
+    height: 48%;
     display: flex;
     width: 100%;
   }
@@ -263,6 +282,8 @@
     position: absolute;
     width: 14px;
     height: 14px;
+    width: clamp(10px, 2cqh, 18px);
+    height: clamp(10px, 2cqh, 18px);
     border-radius: 50%;
     background: rgba(56, 189, 248, 0.9);
     box-shadow: 0 0 12px #38bdf8, 0 0 20px #38bdf8;
@@ -271,10 +292,12 @@
 
   .points-row-top .point.valid-target::after {
     bottom: 6px;
+    bottom: 1.5cqh;
   }
 
   .points-row-bottom .point.valid-target::after {
     top: 6px;
+    top: 1.5cqh;
   }
 
   .checkers-column {
@@ -286,7 +309,7 @@
     flex-direction: column;
     align-items: center;
     justify-content: flex-start;
-    padding: 2px 0;
+    padding: 0;
   }
 
   .points-row-bottom .checkers-column {
@@ -296,8 +319,7 @@
 
   .checker {
     width: 88%;
-    width: min(100%, 18cqh);
-    max-width: 145px;
+    width: min(100%, 17.5cqh);
     aspect-ratio: 1 / 1;
     border-radius: 50%;
     position: relative;
@@ -308,14 +330,17 @@
     justify-content: center;
     font-weight: 800;
     font-size: 0.78rem;
+    font-size: clamp(0.65rem, 2cqh, 0.9rem);
   }
 
   .points-row-top .checker + .checker {
     margin-top: -62%;
+    margin-top: -10.4cqh;
   }
 
   .points-row-bottom .checker + .checker {
     margin-bottom: -62%;
+    margin-bottom: -10.4cqh;
   }
 
   .checker.p1 {
@@ -343,6 +368,8 @@
   .center-bar {
     width: 22px;
     min-width: 22px;
+    width: clamp(20px, 2.4cqw, 30px);
+    min-width: clamp(20px, 2.4cqw, 30px);
     background: linear-gradient(90deg, #1b0f08 0%, #361e10 50%, #1b0f08 100%);
     border-left: 1px solid rgba(212, 175, 55, 0.35);
     border-right: 1px solid rgba(212, 175, 55, 0.35);
@@ -365,6 +392,9 @@
   .bar-checker {
     width: 20px;
     height: 20px;
+    width: clamp(16px, 1.8cqw, 22px);
+    height: auto;
+    aspect-ratio: 1 / 1;
     border-radius: 50%;
     font-size: 0.68rem;
     font-weight: 800;
@@ -387,6 +417,8 @@
   .die-3d-wrap {
     width: 38px;
     height: 38px;
+    width: clamp(28px, 5cqh, 44px);
+    height: clamp(28px, 5cqh, 44px);
     perspective: 420px;
   }
 
@@ -449,7 +481,7 @@
     padding: 4px 14px;
     font-size: 0.78rem;
     color: var(--gold-bright);
-    margin-bottom: 5px;
+    margin: 0;
     text-align: center;
     max-width: 94%;
     white-space: nowrap;
@@ -584,7 +616,8 @@
 <main>
   <div class="banner-msg" id="statusBanner">Roll dice to begin!</div>
 
-  <div id="boardShell">
+  <div id="boardStage">
+   <div id="boardShell">
     <div class="bearoff-tray" id="leftTray" title="Bear-Off Tray">
       <div class="bearoff-half top" id="p2BorneTray"></div>
       <div class="bearoff-half bottom" id="p1BorneTray"></div>
@@ -611,6 +644,7 @@
     </div>
 
     <div class="dice-arena" id="diceArena"></div>
+   </div>
   </div>
 
   <div class="bottom-controls">
@@ -1446,6 +1480,24 @@
   document.getElementById("closeRulesBtn").onclick = () => {
     document.getElementById("rulesModal").classList.remove("open");
   };
+
+  const boardStage = document.getElementById("boardStage");
+  const boardShell = document.getElementById("boardShell");
+  const boardAspectRatio = 3;
+  function fitBoardToAvailableSpace() {
+    const stage = boardStage.getBoundingClientRect();
+    if (!stage.width || !stage.height) return;
+    const maxWidth = parseFloat(getComputedStyle(boardShell).maxWidth) || stage.width;
+    const width = Math.min(stage.width, stage.height * boardAspectRatio, maxWidth);
+    boardShell.style.width = `${width}px`;
+    boardShell.style.height = `${width / boardAspectRatio}px`;
+  }
+  if ("ResizeObserver" in window) {
+    new ResizeObserver(fitBoardToAvailableSpace).observe(boardStage);
+  }
+  window.addEventListener("resize", fitBoardToAvailableSpace, { passive: true });
+  window.addEventListener("orientationchange", fitBoardToAvailableSpace, { passive: true });
+  fitBoardToAvailableSpace();
 
   // Browsers require a user gesture before audio can start; start the enabled music on first touch.
   document.addEventListener("pointerdown", () => {
