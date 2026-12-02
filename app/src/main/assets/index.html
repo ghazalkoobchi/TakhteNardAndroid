@@ -177,6 +177,7 @@
     padding: 7px;
     gap: 5px;
     position: relative;
+    container-type: size;
   }
 
   .bearoff-tray {
@@ -291,7 +292,8 @@
   }
 
   .checker {
-    width: 117%;
+    width: 88%;
+    width: min(100%, 18cqh);
     max-width: 145px;
     aspect-ratio: 1 / 1;
     border-radius: 50%;
@@ -306,11 +308,11 @@
   }
 
   .points-row-top .checker + .checker {
-    margin-top: -26%;
+    margin-top: -62%;
   }
 
   .points-row-bottom .checker + .checker {
-    margin-bottom: -26%;
+    margin-bottom: -62%;
   }
 
   .checker.p1 {
