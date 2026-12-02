@@ -52,48 +52,36 @@
   }
 
   header {
-    height: clamp(42px, 10vh, 54px);
-    height: clamp(42px, 10dvh, 54px);
-    min-height: 42px;
+    height: clamp(54px, 12dvh, 68px);
+    min-height: 52px;
     flex: 0 0 auto;
     background: linear-gradient(180deg, #2b180d 0%, #1a0e08 100%);
     border-bottom: 1.5px solid rgba(212, 175, 55, 0.45);
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0 10px;
-    gap: 6px;
+    padding: 0 14px;
+    gap: 10px;
     z-index: 40;
     position: relative;
   }
 
-  .language-quick-btn {
-    position: absolute;
-    left: 8px;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 34px;
-    height: 34px;
-    padding: 0;
-    font-size: 1.05rem;
-    z-index: 45;
-  }
-
   .brand-title {
     font-weight: 800;
-    font-size: 0.92rem;
+    font-size: 1.05rem;
     color: var(--gold-bright);
     letter-spacing: 0.3px;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    padding-left: 38px;
+    padding-left: 0;
+    flex: 1 1 auto;
   }
 
   .hud-group {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 8px;
   }
 
   .status-pill {
@@ -103,8 +91,8 @@
     background: rgba(255, 255, 255, 0.06);
     border: 1px solid rgba(212, 175, 55, 0.3);
     border-radius: 999px;
-    padding: 3px 9px;
-    font-size: 0.76rem;
+    padding: 5px 11px;
+    font-size: 0.86rem;
     white-space: nowrap;
   }
 
@@ -115,8 +103,8 @@
   }
 
   .dot-ind {
-    width: 11px;
-    height: 11px;
+    width: 12px;
+    height: 12px;
     border-radius: 50%;
     border: 1px solid rgba(255,255,255,0.45);
     display: inline-block;
@@ -127,8 +115,8 @@
     color: var(--cream);
     border: 1px solid rgba(212, 175, 55, 0.55);
     border-radius: 8px;
-    padding: 5px 10px;
-    font-size: 0.78rem;
+    padding: 8px 13px;
+    font-size: 0.9rem;
     font-weight: 700;
     cursor: pointer;
     display: inline-flex;
@@ -307,9 +295,10 @@
 
   .point svg.tri {
     position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
+    left: 1%;
+    top: 1%;
+    width: 98%;
+    height: 98%;
     pointer-events: none;
   }
 
@@ -415,6 +404,26 @@
     justify-content: center;
   }
 
+  .roll-control {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+    z-index: 30;
+  }
+
+  .roll-control[hidden] { display: none; }
+
+  #rollBtn {
+    pointer-events: auto;
+    padding: var(--roll-padding-y, 10px) var(--roll-padding-x, 24px);
+    border-radius: var(--roll-radius, 12px);
+    font-size: var(--roll-font-size, 1rem);
+    min-height: var(--roll-min-height, 44px);
+    box-shadow: 0 3px 12px rgba(212, 175, 55, 0.42), 0 8px 22px rgba(0, 0, 0, 0.5);
+  }
+
   @media (max-width: 700px) and (orientation: portrait) {
     header {
       height: auto;
@@ -423,7 +432,7 @@
       justify-content: flex-start;
       padding: 5px 8px;
     }
-    .brand-title { max-width: calc(100% - 48px); font-size: 0.86rem; }
+    .brand-title { max-width: 100%; font-size: 0.98rem; }
     .hud-group { width: 100%; justify-content: flex-end; gap: 5px; }
     .status-pill { padding: 3px 6px; font-size: 0.68rem; }
     main { padding: 4px 6px; gap: 5px; }
@@ -433,11 +442,10 @@
   }
 
   @media (max-height: 430px) and (orientation: landscape) {
-    header { height: 38px; min-height: 38px; padding: 0 7px; }
-    .language-quick-btn { width: 30px; height: 30px; }
-    .brand-title { font-size: 0.78rem; }
-    .status-pill { padding: 2px 6px; font-size: 0.68rem; }
-    .btn { padding: 4px 7px; font-size: 0.7rem; }
+    header { height: 46px; min-height: 46px; padding: 0 9px; }
+    .brand-title { font-size: 0.86rem; }
+    .status-pill { padding: 3px 7px; font-size: 0.76rem; }
+    .btn { padding: 6px 9px; font-size: 0.8rem; }
     main { padding: 2px 5px; gap: 3px; }
     .banner-msg { padding: 2px 10px; font-size: 0.68rem; }
     .bottom-controls { padding: 2px 5px; }
@@ -456,13 +464,13 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 18px;
+    gap: var(--die-gap, 18px);
     z-index: 28;
   }
 
   .die-3d-wrap {
-    width: var(--die-size, 38px);
-    height: var(--die-size, 38px);
+    width: var(--die-size, 56px);
+    height: var(--die-size, 56px);
     perspective: 420px;
   }
 
@@ -641,7 +649,6 @@
 <audio id="backgroundMusic" src="calm_track.ogg" preload="none" loop></audio>
 
 <header>
-  <button class="btn language-quick-btn" id="languageQuickBtn" aria-label="Language settings" title="Language settings">🌐</button>
   <div class="brand-title" id="appTitle">Authentic Persian Backgammon</div>
   <div class="hud-group">
     <div class="status-pill" id="p1Pill">
@@ -652,7 +659,6 @@
       <span class="dot-ind" id="p2Dot" style="background:#262220;"></span>
       <span id="p2Label">Black</span>: <strong id="p2Pip">167</strong>
     </div>
-    <button class="btn btn-gold" id="rollBtn">🎲 <span id="rollText">Roll</span></button>
     <button class="btn" id="newGameTopBtn">↺ <span id="newGameTopText">New</span></button>
   </div>
 </header>
@@ -688,6 +694,9 @@
     </div>
 
     <div class="dice-arena" id="diceArena"></div>
+    <div class="roll-control" id="rollControl">
+      <button class="btn btn-gold" id="rollBtn">🎲 <span id="rollText">Roll</span></button>
+    </div>
    </div>
   </div>
 
@@ -1064,8 +1073,6 @@
     document.getElementById("closeRulesBtn").textContent = extra.ok;
     document.getElementById("leftTray").title = extra.bearTray;
     document.getElementById("rightTray").title = extra.bearTray;
-    document.getElementById("languageQuickBtn").title = pack.lang;
-    document.getElementById("languageQuickBtn").setAttribute("aria-label", pack.lang);
     document.getElementById("appTitle").textContent = pack.title;
     document.getElementById("p1Label").textContent = pack.white;
     document.getElementById("p2Label").textContent = pack.black;
@@ -1383,6 +1390,7 @@
 
     const canRoll = !state.gameOver && state.movesLeft.length === 0 && !(state.turn === 2 && state.mode !== "2p");
     document.getElementById("rollBtn").disabled = !canRoll;
+    document.getElementById("rollControl").hidden = !canRoll;
     document.getElementById("footerUndoBtn").disabled = state.history.length === 0 || state.gameOver || (state.turn === 2 && state.mode !== "2p");
 
     const legal = getAllLegalMoves();
@@ -1482,7 +1490,7 @@
     // Dice Arena
     const arena = document.getElementById("diceArena");
     arena.innerHTML = "";
-    if (state.dice.length === 2) {
+    if (state.dice.length === 2 && state.movesLeft.length > 0) {
       const remCopy = [...state.movesLeft];
       state.dice.forEach(dVal => {
         const wrap = document.createElement("div");
@@ -1518,15 +1526,9 @@
     document.getElementById("settingsMenu").classList.toggle("open");
   };
 
-  document.getElementById("languageQuickBtn").onclick = (e) => {
-    e.stopPropagation();
-    document.getElementById("settingsMenu").classList.add("open");
-    document.getElementById("langSelect").focus();
-  };
-
   document.addEventListener("click", (e) => {
     const menu = document.getElementById("settingsMenu");
-    if (menu.classList.contains("open") && !menu.contains(e.target) && e.target.id !== "settingsToggleBtn" && e.target.id !== "languageQuickBtn") {
+    if (menu.classList.contains("open") && !menu.contains(e.target) && e.target.id !== "settingsToggleBtn") {
       menu.classList.remove("open");
     }
   });
@@ -1586,7 +1588,7 @@
       if (!checkers.length) return;
       const rect = point.getBoundingClientRect();
       if (!rect.width || !rect.height) return;
-      const diameter = Math.min(rect.width * g.checkerWidthOfPoint, rect.height * 0.30);
+      const diameter = Math.min(rect.width * g.checkerWidthOfPoint, rect.height * 0.30) * 0.98;
       const stackHeight = Math.min(rect.height * g.maxStackHeightOfPoint,
         diameter + (checkers.length - 1) * diameter * 0.78);
       const step = checkers.length > 1 ? (stackHeight - diameter) / (checkers.length - 1) : 0;
@@ -1645,11 +1647,17 @@
       "--bar-stack-gap": `${4 * scale}px`,
       "--bar-checker-size": `${20 * scale}px`,
       "--borne-chip-width": `${18 * scale}px`,
-      "--die-size": `${38 * scale}px`,
+      "--die-size": `${64 * scale}px`,
+      "--die-gap": `${14 * scale}px`,
       "--die-radius": `${7 * scale}px`,
       "--die-padding": `${5 * scale}px`,
-      "--die-pip-size": `${Math.max(3, 6 * scale)}px`,
-      "--die-pip-large": `${Math.max(4, 7 * scale)}px`
+      "--die-pip-size": `${Math.max(4, 8 * scale)}px`,
+      "--die-pip-large": `${Math.max(5, 9 * scale)}px`,
+      "--roll-font-size": `${Math.max(14, 17 * scale)}px`,
+      "--roll-padding-y": `${Math.max(7, 10 * scale)}px`,
+      "--roll-padding-x": `${Math.max(18, 24 * scale)}px`,
+      "--roll-radius": `${Math.max(10, 12 * scale)}px`,
+      "--roll-min-height": `${Math.max(42, 44 * scale)}px`
     };
     Object.entries(vars).forEach(([name, value]) => boardShell.style.setProperty(name, typeof value === "number" ? `${value}px` : value));
     requestAnimationFrame(layoutCheckerStacks);
