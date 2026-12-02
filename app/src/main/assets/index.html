@@ -154,20 +154,23 @@
   }
 
   main {
-    flex: 1;
+    flex: 1 1 0%;
+    min-height: 0;
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
     padding: 6px 8px;
+    gap: 5px;
     overflow: hidden;
   }
 
   #boardShell {
     width: 100%;
     max-width: 1180px;
-    height: calc((100vh - 104px) * 0.8);
-    min-height: 290px;
+    height: auto;
+    min-height: 0;
+    flex: 1 1 auto;
     background: var(--board-border);
     border: 4px solid var(--gold);
     border-radius: 14px;
@@ -439,6 +442,7 @@
   }
 
   .banner-msg {
+    flex: 0 0 auto;
     background: rgba(20, 11, 6, 0.88);
     border: 1px solid rgba(212, 175, 55, 0.45);
     border-radius: 999px;
@@ -456,6 +460,7 @@
   .bottom-controls {
     width: 100%;
     max-width: 1180px;
+    flex: 0 0 auto;
     display: flex;
     align-items: center;
     justify-content: space-between;
