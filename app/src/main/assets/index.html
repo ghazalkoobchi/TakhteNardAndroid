@@ -155,10 +155,11 @@
 
   main {
     flex: 1;
+    min-height: 0;
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
+    justify-content: space-between;
     padding: 6px 8px;
     overflow: hidden;
   }
@@ -166,8 +167,10 @@
   #boardShell {
     width: 100%;
     max-width: 1180px;
-    height: calc((100vh - 104px) * 0.8);
-    min-height: 290px;
+    height: min(74vh, calc(100vh - 132px));
+    height: min(74dvh, calc(100dvh - 132px));
+    min-height: 0;
+    flex: 0 1 auto;
     background: var(--board-border);
     border: 4px solid var(--gold);
     border-radius: 14px;
@@ -465,11 +468,12 @@
 
   #settingsMenu {
     position: fixed;
-    bottom: 52px;
+    bottom: 12px;
     left: 12px;
     width: 315px;
     max-width: calc(100vw - 24px);
-    max-height: calc(100vh - 70px);
+    max-height: calc(100vh - 24px);
+    max-height: calc(100dvh - 24px);
     overflow-y: auto;
     background: var(--panel-bg);
     border: 1.5px solid var(--gold);
@@ -552,6 +556,17 @@
     padding: 16px;
     color: var(--cream);
     box-shadow: 0 20px 50px rgba(0,0,0,0.85);
+  }
+
+  @media (orientation: landscape) and (max-height: 520px) {
+    #settingsMenu {
+      width: min(340px, calc(100vw - 24px));
+      gap: 7px;
+      padding: 9px;
+    }
+    .set-sec-title { margin-bottom: 2px; }
+    .swatch-btn { padding-top: 3px; padding-bottom: 3px; }
+    select.ui-select { padding-top: 4px; padding-bottom: 4px; }
   }
 </style>
 </head>
@@ -655,6 +670,8 @@
     <button class="btn" style="flex:1;" id="soundToggleBtn">🔊 <span id="soundStateText">Sound: ON</span></button>
   </div>
 
+  <button class="btn" id="musicToggleBtn">🎵 <span id="musicStateText">Music: ON</span></button>
+
   <div style="display:flex; gap:6px;">
     <button class="btn" style="flex:1;" id="rulesBtn">📜 <span id="rulesBtnText">How to Play</span></button>
     <button class="btn btn-gold" style="flex:1;" id="newGameMenuBtn">↺ <span id="newGameMenuText">New Game</span></button>
@@ -687,6 +704,20 @@
     zh: { dir:"ltr", title:"正宗波斯双陆棋", white:"白方", black:"黑方", roll:"掷骰", new:"新局", settings:"设置", undo:"撤销上一步", lang:"语言", mode:"游戏模式", bTheme:"棋盘主题", cMat:"棋子材质", hintsOn:"提示: 开", hintsOff:"提示: 关", soundOn:"音效: 开", soundOff:"音效: 关", rules:"规则说明", newGame:"新游戏", rollPrompt:"点击掷骰开始回合！", yourTurn:"轮到你了 — 请选择棋子。", aiTurn:"AI思考中...", noMoves:"无合法步数！", winP1:"白方获胜！", winP2:"黑方获胜！" },
     ja: { dir:"ltr", title:"本格ペルシャ・バックギャモン", white:"白", black:"黒", roll:"振る", new:"新規", settings:"設定", undo:"一手戻す", lang:"言語", mode:"対戦モード", bTheme:"ボード", cMat:"駒の素材", hintsOn:"ヒント: ON", hintsOff:"ヒント: OFF", soundOn:"効果音: ON", soundOff:"効果音: OFF", rules:"ルール", newGame:"新しいゲーム", rollPrompt:"サイコロを振ってください！", yourTurn:"あなたの番です — 駒を選択。", aiTurn:"AIが思考中...", noMoves:"動かせる駒がありません！", winP1:"白の勝ちです！", winP2:"黒の勝ちです！" },
     ur: { dir:"rtl", title:"اصیل فارسی تختہ نرد", white:"سفید", black:"سیاہ", roll:"پانسہ", new:"نیا", settings:"ترتیبات", undo:"آخری چال واپس لیں", lang:"زبان", mode:"گیم موڈ", bTheme:"بورڈ ڈیزائن", cMat:"مہرے", hintsOn:"رہنمائی: آن", hintsOff:"رہنمائی: آف", soundOn:"آواز: آن", soundOff:"آواز: آف", rules:"قوانین", newGame:"نیا کھیل", rollPrompt:"باری شروع کرنے کے لیے پانسہ پھینکیں!", yourTurn:"آپ کی باری ہے — مہرہ منتخب کریں۔", aiTurn:"کمپیوٹر سوچ رہا ہے...", noMoves:"کوئی چال ممکن نہیں!", winP1:"سفید جیت گیا!", winP2:"سیاہ جیت گیا!" }
+  };
+
+  const MUSIC_LABELS = {
+    en: ["Background music: ON", "Background music: OFF"],
+    fa: ["موسیقی متن: روشن", "موسیقی متن: خاموش"],
+    ar: ["الموسيقى الخلفية: مفعلة", "الموسيقى الخلفية: متوقفة"],
+    es: ["Música de fondo: SÍ", "Música de fondo: NO"],
+    fr: ["Musique de fond : OUI", "Musique de fond : NON"],
+    de: ["Hintergrundmusik: AN", "Hintergrundmusik: AUS"],
+    tr: ["Arka plan müziği: AÇIK", "Arka plan müziği: KAPALI"],
+    ru: ["Фоновая музыка: ВКЛ", "Фоновая музыка: ВЫКЛ"],
+    zh: ["背景音乐：开", "背景音乐：关"],
+    ja: ["背景音楽：ON", "背景音楽：OFF"],
+    ur: ["پس منظر موسیقی: آن", "پس منظر موسیقی: آف"]
   };
 
   const EXTRA_I18N = {
@@ -728,6 +759,7 @@
     checkerMatIdx: 0,
     hints: true,
     sound: true,
+    music: true,
     turn: 1, // 1 = White (moves 24 -> 1), 2 = Black (moves 1 -> 24)
     points: new Array(25).fill(0), // +n for P1, -n for P2
     bar: { 1: 0, 2: 0 },
@@ -749,6 +781,7 @@
       if (Number.isInteger(saved.checkerMatIdx) && saved.checkerMatIdx >= 0 && saved.checkerMatIdx < CHECKER_MATS.length) state.checkerMatIdx = saved.checkerMatIdx;
       if (typeof saved.hints === "boolean") state.hints = saved.hints;
       if (typeof saved.sound === "boolean") state.sound = saved.sound;
+      if (typeof saved.music === "boolean") state.music = saved.music;
     } catch (e) {}
   }
 
@@ -756,17 +789,90 @@
     try {
       localStorage.setItem(PREFS_KEY, JSON.stringify({
         lang: state.lang, mode: state.mode, boardThemeIdx: state.boardThemeIdx,
-        checkerMatIdx: state.checkerMatIdx, hints: state.hints, sound: state.sound
+        checkerMatIdx: state.checkerMatIdx, hints: state.hints, sound: state.sound, music: state.music
       }));
     } catch (e) {}
   }
   loadPreferences();
 
   let audioCtx = null;
+  let musicTimer = null;
+  let musicStep = 0;
+  let musicMaster = null;
+  const musicNotes = [293.66, 349.23, 440.00, 523.25, 440.00, 392.00, 349.23, 440.00];
+
+  function getAudioContext() {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+    return audioCtx;
+  }
+
+  function playMusicNote(freq, duration, volume, waveform = "sine") {
+    const ctx = getAudioContext();
+    const now = ctx.currentTime;
+    const envelope = ctx.createGain();
+    envelope.gain.setValueAtTime(0.0001, now);
+    envelope.gain.exponentialRampToValueAtTime(volume, now + 0.035);
+    envelope.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+    envelope.connect(musicMaster);
+
+    const fundamental = ctx.createOscillator();
+    fundamental.type = waveform;
+    fundamental.frequency.setValueAtTime(freq, now);
+    fundamental.connect(envelope);
+    fundamental.start(now);
+    fundamental.stop(now + duration + 0.04);
+
+    const overtone = ctx.createOscillator();
+    const overtoneGain = ctx.createGain();
+    overtone.type = "sine";
+    overtone.frequency.setValueAtTime(freq * 2, now);
+    overtoneGain.gain.value = 0.16;
+    overtone.connect(overtoneGain);
+    overtoneGain.connect(envelope);
+    overtone.start(now);
+    overtone.stop(now + duration + 0.04);
+  }
+
+  function playMusicStep() {
+    if (!state.music || !audioCtx) return;
+    if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+    const note = musicNotes[musicStep % musicNotes.length];
+    playMusicNote(note, 1.25, 0.11, "triangle");
+    if (musicStep % 4 === 0) playMusicNote(musicStep % 8 === 0 ? 146.83 : 220, 2.8, 0.035);
+    musicStep = (musicStep + 1) % musicNotes.length;
+    musicTimer = setTimeout(playMusicStep, 820);
+  }
+
+  function startBackgroundMusic() {
+    if (!state.music || musicTimer) return;
+    try {
+      const ctx = getAudioContext();
+      if (!musicMaster) {
+        musicMaster = ctx.createGain();
+        musicMaster.gain.value = 0.0001;
+        const lowPass = ctx.createBiquadFilter();
+        lowPass.type = "lowpass";
+        lowPass.frequency.value = 1800;
+        musicMaster.connect(lowPass);
+        lowPass.connect(ctx.destination);
+      }
+      musicMaster.gain.setTargetAtTime(0.32, ctx.currentTime, 0.35);
+      musicStep = 0;
+      playMusicStep();
+    } catch (e) {}
+  }
+
+  function stopBackgroundMusic() {
+    if (musicTimer) clearTimeout(musicTimer);
+    musicTimer = null;
+    if (audioCtx && musicMaster) musicMaster.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.12);
+  }
+
   function playTone(freq, dur, type = "triangle", vol = 0.16) {
     if (!state.sound) return;
     try {
-      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      getAudioContext();
       const osc = audioCtx.createOscillator();
       const gain = audioCtx.createGain();
       osc.type = type;
@@ -910,6 +1016,8 @@
     document.getElementById("lblCheckerMat").textContent = pack.cMat;
     document.getElementById("hintStateText").textContent = state.hints ? pack.hintsOn : pack.hintsOff;
     document.getElementById("soundStateText").textContent = state.sound ? pack.soundOn : pack.soundOff;
+    const musicLabels = MUSIC_LABELS[state.lang] || MUSIC_LABELS.en;
+    document.getElementById("musicStateText").textContent = state.music ? musicLabels[0] : musicLabels[1];
     document.getElementById("rulesBtnText").textContent = pack.rules;
     document.getElementById("newGameMenuText").textContent = pack.newGame;
   }
@@ -1383,6 +1491,14 @@
     applyLocalization();
   };
 
+  document.getElementById("musicToggleBtn").onclick = () => {
+    state.music = !state.music;
+    savePreferences();
+    if (state.music) startBackgroundMusic();
+    else stopBackgroundMusic();
+    applyLocalization();
+  };
+
   document.getElementById("rulesBtn").onclick = () => {
     document.getElementById("settingsMenu").classList.remove("open");
     document.getElementById("rulesModal").classList.add("open");
@@ -1391,6 +1507,11 @@
   document.getElementById("closeRulesBtn").onclick = () => {
     document.getElementById("rulesModal").classList.remove("open");
   };
+
+  // Browsers require a user gesture before audio can start; start the enabled music on first touch.
+  document.addEventListener("pointerdown", () => {
+    if (state.music) startBackgroundMusic();
+  }, { once: true });
 
   applyTheme();
   buildSwatches();
