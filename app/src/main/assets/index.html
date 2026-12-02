@@ -155,11 +155,10 @@
 
   main {
     flex: 1;
-    min-height: 0;
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: space-between;
+    justify-content: center;
     padding: 6px 8px;
     overflow: hidden;
   }
@@ -167,10 +166,8 @@
   #boardShell {
     width: 100%;
     max-width: 1180px;
-    height: min(74vh, calc(100vh - 132px));
-    height: min(74dvh, calc(100dvh - 132px));
-    min-height: 0;
-    flex: 0 1 auto;
+    height: calc((100vh - 104px) * 0.8);
+    min-height: 290px;
     background: var(--board-border);
     border: 4px solid var(--gold);
     border-radius: 14px;
@@ -468,12 +465,11 @@
 
   #settingsMenu {
     position: fixed;
-    bottom: 12px;
+    bottom: 52px;
     left: 12px;
     width: 315px;
     max-width: calc(100vw - 24px);
-    max-height: calc(100vh - 24px);
-    max-height: calc(100dvh - 24px);
+    max-height: calc(100vh - 70px);
     overflow-y: auto;
     background: var(--panel-bg);
     border: 1.5px solid var(--gold);
@@ -558,19 +554,10 @@
     box-shadow: 0 20px 50px rgba(0,0,0,0.85);
   }
 
-  @media (orientation: landscape) and (max-height: 520px) {
-    #settingsMenu {
-      width: min(340px, calc(100vw - 24px));
-      gap: 7px;
-      padding: 9px;
-    }
-    .set-sec-title { margin-bottom: 2px; }
-    .swatch-btn { padding-top: 3px; padding-bottom: 3px; }
-    select.ui-select { padding-top: 4px; padding-bottom: 4px; }
-  }
 </style>
 </head>
 <body>
+<audio id="backgroundMusic" src="calm_track.ogg" preload="none" loop></audio>
 
 <header>
   <button class="btn language-quick-btn" id="languageQuickBtn" aria-label="Language settings" title="Language settings">🌐</button>
@@ -796,10 +783,8 @@
   loadPreferences();
 
   let audioCtx = null;
-  let musicTimer = null;
-  let musicStep = 0;
-  let musicMaster = null;
-  const musicNotes = [293.66, 349.23, 440.00, 523.25, 440.00, 392.00, 349.23, 440.00];
+  const musicTrack = document.getElementById("backgroundMusic");
+  musicTrack.volume = 0.28;
 
   function getAudioContext() {
     if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -807,66 +792,15 @@
     return audioCtx;
   }
 
-  function playMusicNote(freq, duration, volume, waveform = "sine") {
-    const ctx = getAudioContext();
-    const now = ctx.currentTime;
-    const envelope = ctx.createGain();
-    envelope.gain.setValueAtTime(0.0001, now);
-    envelope.gain.exponentialRampToValueAtTime(volume, now + 0.035);
-    envelope.gain.exponentialRampToValueAtTime(0.0001, now + duration);
-    envelope.connect(musicMaster);
-
-    const fundamental = ctx.createOscillator();
-    fundamental.type = waveform;
-    fundamental.frequency.setValueAtTime(freq, now);
-    fundamental.connect(envelope);
-    fundamental.start(now);
-    fundamental.stop(now + duration + 0.04);
-
-    const overtone = ctx.createOscillator();
-    const overtoneGain = ctx.createGain();
-    overtone.type = "sine";
-    overtone.frequency.setValueAtTime(freq * 2, now);
-    overtoneGain.gain.value = 0.16;
-    overtone.connect(overtoneGain);
-    overtoneGain.connect(envelope);
-    overtone.start(now);
-    overtone.stop(now + duration + 0.04);
-  }
-
-  function playMusicStep() {
-    if (!state.music || !audioCtx) return;
-    if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
-    const note = musicNotes[musicStep % musicNotes.length];
-    playMusicNote(note, 1.25, 0.11, "triangle");
-    if (musicStep % 4 === 0) playMusicNote(musicStep % 8 === 0 ? 146.83 : 220, 2.8, 0.035);
-    musicStep = (musicStep + 1) % musicNotes.length;
-    musicTimer = setTimeout(playMusicStep, 820);
-  }
-
   function startBackgroundMusic() {
-    if (!state.music || musicTimer) return;
-    try {
-      const ctx = getAudioContext();
-      if (!musicMaster) {
-        musicMaster = ctx.createGain();
-        musicMaster.gain.value = 0.0001;
-        const lowPass = ctx.createBiquadFilter();
-        lowPass.type = "lowpass";
-        lowPass.frequency.value = 1800;
-        musicMaster.connect(lowPass);
-        lowPass.connect(ctx.destination);
-      }
-      musicMaster.gain.setTargetAtTime(0.32, ctx.currentTime, 0.35);
-      musicStep = 0;
-      playMusicStep();
-    } catch (e) {}
+    if (!state.music || !musicTrack.paused) return;
+    const playback = musicTrack.play();
+    if (playback && typeof playback.catch === "function") playback.catch(() => {});
   }
 
   function stopBackgroundMusic() {
-    if (musicTimer) clearTimeout(musicTimer);
-    musicTimer = null;
-    if (audioCtx && musicMaster) musicMaster.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.12);
+    musicTrack.pause();
+    try { musicTrack.currentTime = 0; } catch (e) {}
   }
 
   function playTone(freq, dur, type = "triangle", vol = 0.16) {
